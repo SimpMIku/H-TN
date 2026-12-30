@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Chakra+Petch:wght@500;600;700&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;700&family=Lora:ital,wght@0,500;0,700;1,500;1,700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       RESET & GLOBAL FOUNDATION
+       ===================================================================== */
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
@@ -15,11 +18,12 @@
       height: 100%;
       overflow: hidden;
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-      background: #141210;
-      color: #1c1917;
+      background: #f5efe4;
+      color: #191715;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Vertical snap-scroll presentation stream */
     .stream {
       width: 100vw;
       height: 100vh;
@@ -51,7 +55,7 @@
       z-index: 0;
     }
 
-    /* Left vertical nav rail */
+    /* Left vertical chapter navigation rail */
     .rail {
       position: fixed;
       left: 14px;
@@ -64,31 +68,31 @@
       gap: 9px;
       padding: 11px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      opacity: 0.6;
+      background: rgba(255, 253, 248, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(25, 23, 21, 0.14);
+      opacity: 0.65;
       transition: opacity 240ms ease, background 300ms ease, border-color 300ms ease;
     }
     .rail:hover { opacity: 1; }
     .rail.is-dark {
-      background: rgba(12, 12, 16, 0.68);
-      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(20, 19, 18, 0.72);
+      border-color: rgba(255, 255, 255, 0.2);
     }
     .rail-dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
       border: none;
-      background: rgba(28, 25, 23, 0.34);
+      background: rgba(25, 23, 21, 0.3);
       cursor: pointer;
       transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .rail.is-dark .rail-dot { background: rgba(255, 255, 255, 0.38); }
-    .rail-dot.is-now { height: 26px; background: #1c1917; }
-    .rail.is-dark .rail-dot.is-now { background: #ffffff; }
+    .rail.is-dark .rail-dot { background: rgba(255, 255, 255, 0.35); }
+    .rail-dot.is-now { height: 26px; background: #191715; }
+    .rail.is-dark .rail-dot.is-now { background: #faf6ef; }
 
-    /* Reveal animation */
+    /* Entrance reveal animation */
     .ch-anim {
       opacity: 0;
       transform: translateY(30px);
@@ -104,7 +108,7 @@
        SHARED KEYFRAMES
        ===================================================================== */
     @keyframes bobDown {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.7; }
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.72; }
       50% { transform: translate(-50%, 8px); opacity: 1; }
     }
     @keyframes spinSlow {
@@ -168,35 +172,110 @@
       0%, 100% { transform: scale(0.8); opacity: 0.3; }
       50% { transform: scale(1.8); opacity: 1; }
     }
+    @keyframes warmWashDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(var(--wx, 4vw), var(--wy, -3vh), 0) scale(1.12); }
+      100% { transform: translate3d(calc(var(--wx, 4vw) * -0.5), calc(var(--wy, -3vh) * -0.6), 0) scale(0.96); }
+    }
+    @keyframes ribbonMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Animated Canvas Layer for Cover & Overview */
+    .bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Soft watercolor light wash behind canvas lines */
+    .warm-wash {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: warmWashDrift var(--wspd, 18s) ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .subtle-marquee {
+      position: absolute;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(5.5rem, 12vw, 11.5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #191715;
+    }
+    .subtle-marquee-track {
+      display: inline-block;
+      animation: ribbonMarquee 38s linear infinite;
+    }
 
     /* =====================================================================
-       CHAPTER 0: COVER & CHAPTER 1: OVERVIEW
+       CHAPTER 0: CLEAN COVER WITH LIVING SILK-RIBBON ANIMATED BACKDROP
        ===================================================================== */
     .ch-cover {
-      background: radial-gradient(circle at 82% 20%, #f9e1cc 0%, #faf6ef 52%, #efe7d8 100%);
-      color: #1c1917;
+      background: #f7f1e6;
+      color: #191715;
     }
-    .cover-grid-bg {
+    .cover-paper-lines {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(28, 25, 23, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(28, 25, 23, 0.05) 1px, transparent 1px);
-      background-size: 64px 64px;
+        linear-gradient(rgba(25, 23, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 23, 21, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
     }
-    .cover-stage {
+    .cover-frame {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1460px;
-      padding: 0 clamp(48px, 6vw, 96px);
+      max-width: 1480px;
+      height: 100%;
+      padding: clamp(24px, 3.4vh, 42px) clamp(48px, 6vw, 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(25, 23, 21, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.76rem, 0.92vw, 0.92rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5c554c;
+    }
+    .cover-topbar strong {
+      color: #c25132;
+    }
+
+    .cover-stage {
+      flex: 1;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 60px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(32px, 4.5vw, 68px);
       align-items: center;
     }
     .cover-eyebrow {
-      font-size: clamp(1rem, 1.2vw, 1.3rem);
+      font-size: clamp(0.95rem, 1.15vw, 1.25rem);
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -205,10 +284,11 @@
     }
     .cover-h1 {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.6rem, 6.8vw, 6.6rem);
+      font-size: clamp(3.6rem, 6.8vw, 6.7rem);
       font-weight: 800;
       line-height: 0.94;
       letter-spacing: -0.04em;
+      color: #191715;
     }
     .cover-h1 em {
       font-family: 'Lora', serif;
@@ -218,104 +298,358 @@
     }
     .cover-desc {
       margin-top: 24px;
-      font-size: clamp(1.2rem, 1.55vw, 1.75rem);
-      line-height: 1.55;
-      color: #575049;
-      max-width: 660px;
-    }
-    .cover-sculpt {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-    }
-    .cover-giant-num {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(9rem, 17vw, 17rem);
-      font-weight: 800;
-      line-height: 0.78;
-      letter-spacing: -0.06em;
-      color: #1c1917;
-    }
-    .cover-sculpt-sub {
-      margin-top: 18px;
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: clamp(1.25rem, 1.65vw, 1.85rem);
-      color: #575049;
-    }
-    .scroll-cue {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #78716c;
-      animation: bobDown 2.2s ease-in-out infinite;
+      font-size: clamp(1.16rem, 1.5vw, 1.72rem);
+      line-height: 1.58;
+      color: #4f4840;
+      max-width: 640px;
     }
 
+    /* Stacked Paper Dossier Illustration on Cover Right Side */
+    .cover-sculpt {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: clamp(8px, 1.8vw, 26px);
+    }
+    .dossier-stack {
+      position: relative;
+      width: clamp(290px, 28vw, 410px);
+      aspect-ratio: 4 / 5;
+      max-height: 60vh;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      padding: 0;
+    }
+    .dossier-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      border: 1.5px solid rgba(25, 23, 21, 0.14);
+      transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 440ms ease;
+    }
+    .dossier-sheet.s-back-3 {
+      background: #e9dfd0;
+      transform: rotate(-7.5deg) translate(-16px, 12px);
+      box-shadow: 0 12px 26px rgba(25, 23, 21, 0.08);
+    }
+    .dossier-sheet.s-back-2 {
+      background: #efe6d8;
+      transform: rotate(5.2deg) translate(14px, 7px);
+      box-shadow: 0 14px 28px rgba(25, 23, 21, 0.09);
+    }
+    .dossier-sheet.s-back-1 {
+      background: #f6efe3;
+      transform: rotate(-2.4deg) translate(-5px, 3px);
+      box-shadow: 0 14px 30px rgba(25, 23, 21, 0.1);
+    }
+    /* Subtle index tabs peeking from the right side of the stack */
+    .dossier-tab {
+      position: absolute;
+      right: -18px;
+      width: 24px;
+      height: 54px;
+      border-radius: 0 6px 6px 0;
+      border: 1.5px solid rgba(25, 23, 21, 0.14);
+      border-left: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #4f4840;
+      writing-mode: vertical-rl;
+    }
+    .dossier-tab.t1 { top: 44px; background: #f2d5c4; }
+    .dossier-tab.t2 { top: 108px; background: #d6e6d4; }
+    .dossier-tab.t3 { top: 172px; background: #f2e4bd; }
+
+    /* Top crisp editorial sheet */
+    .dossier-top {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(25, 23, 21, 0.04) 32px
+        ),
+        #fffdf9;
+      border: 1.5px solid rgba(25, 23, 21, 0.2);
+      box-shadow:
+        0 24px 48px rgba(25, 23, 21, 0.13),
+        0 4px 12px rgba(25, 23, 21, 0.06);
+      padding: clamp(20px, 2.5vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: rotate(0.6deg);
+      transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 440ms ease;
+    }
+    /* Realistic minimal paperclip at top edge */
+    .dossier-clip {
+      position: absolute;
+      top: -15px;
+      left: 30px;
+      width: 24px;
+      height: 46px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(25, 23, 21, 0.18));
+    }
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 11px;
+      border-bottom: 1.5px solid rgba(25, 23, 21, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.68rem, 0.8vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #6b6359;
+      text-transform: uppercase;
+    }
+    .dossier-head strong { color: #c25132; }
+
+    .dossier-center {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .dossier-num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .dossier-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(4.6rem, 7.2vw, 7rem);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.055em;
+      color: #191715;
+    }
+    .dossier-unit {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 1.3vw, 1.32rem);
+      font-weight: 700;
+      color: #c25132;
+    }
+    .dossier-caption {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.15vw, 1.18rem);
+      line-height: 1.42;
+      color: #524b43;
+    }
+
+    .dossier-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(25, 23, 21, 0.2);
+      font-size: clamp(0.76rem, 0.88vw, 0.86rem);
+      color: #575049;
+    }
+    .dossier-meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dossier-meta-line span:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #847b70;
+    }
+    .dossier-meta-line strong {
+      font-weight: 700;
+      color: #191715;
+    }
+
+    /* Tasteful tilted red ink stamp */
+    .dossier-stamp {
+      position: absolute;
+      right: 18px;
+      bottom: 84px;
+      padding: 4px 10px;
+      border: 1.8px solid rgba(194, 81, 50, 0.55);
+      border-radius: 4px;
+      color: rgba(194, 81, 50, 0.7);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: rotate(-11deg);
+      pointer-events: none;
+    }
+
+    /* Gentle tactile fan-out on hover */
+    .dossier-stack:hover .s-back-3 { transform: rotate(-11deg) translate(-24px, 16px); }
+    .dossier-stack:hover .s-back-2 { transform: rotate(8deg) translate(22px, 10px); }
+    .dossier-stack:hover .s-back-1 { transform: rotate(-4deg) translate(-10px, 5px); }
+    .dossier-stack:hover .dossier-top {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow:
+        0 32px 60px rgba(25, 23, 21, 0.17),
+        0 6px 16px rgba(25, 23, 21, 0.08);
+    }
+
+    .cover-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(25, 23, 21, 0.14);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #78716c;
+    }
+    .cover-scroll-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #191715;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 200ms ease;
+    }
+    .cover-scroll-btn:hover { color: #c25132; }
+
+    /* =====================================================================
+       CHAPTER 1: CLEAN 2-COLUMN ROSTER WITH ANIMATED CONTOUR BACKDROP
+       ===================================================================== */
     .ch-overview {
-      background: linear-gradient(135deg, #f6f1e7 0%, #ede6d7 100%);
-      color: #1c1917;
+      background: #f4ede1;
+      color: #191715;
     }
     .ov-wrap {
       position: relative;
-      z-index: 5;
+      z-index: 6;
       width: 100%;
-      max-width: 1460px;
-      padding: 0 clamp(54px, 6vw, 96px);
+      max-width: 1480px;
+      padding: clamp(24px, 3.2vh, 42px) clamp(52px, 6vw, 96px);
+    }
+    .ov-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(20px, 3vh, 36px);
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(25, 23, 21, 0.16);
+    }
+    .ov-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c25132;
+      margin-bottom: 6px;
     }
     .ov-title {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+      font-size: clamp(2.4rem, 4.5vw, 4.4rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: clamp(18px, 2.8vh, 32px);
+      line-height: 1;
+      color: #191715;
     }
+    .ov-sub {
+      font-size: clamp(0.9rem, 1.08vw, 1.06rem);
+      color: #5c554c;
+      text-align: right;
+    }
+
     .ov-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0 clamp(36px, 5vw, 84px);
+      gap: 0 clamp(38px, 5vw, 88px);
     }
     .ov-row {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: clamp(13px, 1.7vh, 20px) 8px;
-      border-bottom: 1.5px solid rgba(28, 25, 23, 0.16);
-      background: transparent;
-      border-left: none; border-right: none; border-top: none;
+      padding: clamp(14px, 1.9vh, 22px) 12px;
+      border: none;
+      border-bottom: 1.5px solid rgba(25, 23, 21, 0.15);
+      background: rgba(255, 252, 246, 0.42);
+      backdrop-filter: blur(4px);
       cursor: pointer;
       text-align: left;
       width: 100%;
-      transition: padding-left 220ms ease, border-color 220ms ease;
+      transition: padding-left 240ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, border-color 220ms ease;
     }
-    .ov-row:hover { padding-left: 16px; border-bottom-color: #c25132; }
-    .ov-left { display: flex; align-items: baseline; gap: 16px; }
+    .ov-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 3px;
+      background: #c25132;
+      opacity: 0;
+      transform: scaleY(0.4);
+      transition: opacity 220ms ease, transform 240ms ease;
+    }
+    .ov-row:hover {
+      padding-left: 22px;
+      background: rgba(255, 253, 249, 0.85);
+      border-bottom-color: #c25132;
+    }
+    .ov-row:hover::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    .ov-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-width: 0;
+    }
     .ov-idx {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(1.05rem, 1.3vw, 1.45rem);
-      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.95rem, 1.2vw, 1.25rem);
+      font-weight: 700;
       color: #c25132;
       min-width: 32px;
     }
     .ov-name {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(1.35rem, 1.9vw, 2.1rem);
+      font-size: clamp(1.3rem, 1.85vw, 2.05rem);
       font-weight: 700;
-      color: #1c1917;
+      color: #191715;
     }
     .ov-vibe {
-      font-size: clamp(0.88rem, 1.05vw, 1.15rem);
+      font-size: clamp(0.84rem, 1vw, 1.08rem);
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* =====================================================================
@@ -788,7 +1122,7 @@
     .w-soft .s-dream { color: #1e5f9c; }
 
     /* =====================================================================
-       05. THÀNH ĐẠT — NGẦU LÒI (Cyberpunk Street Neon, Lightning & Berlin Vibe 🇩🇪)
+       05. THÀNH ĐẠT — NGẦU LÒI (Cyberpunk Street Neon, Lightning & Berlin Vibe)
        ===================================================================== */
     .w-cool {
       background: radial-gradient(circle at 75% 22%, #380d14 0%, #100d17 50%, #050508 100%);
@@ -1228,34 +1562,85 @@
     .w-wibu .s-dream { color: #c92a2a; }
 
     /* =====================================================================
-       CHAPTER 12: CLOSING
+       CHAPTER 12: CLEAN EDITORIAL BACK-COVER CLOSING
        ===================================================================== */
     .ch-closing {
-      background: radial-gradient(circle at 50% 35%, #26211c 0%, #141210 65%, #0a0908 100%);
-      color: #faf6ef;
+      background: #181614;
+      color: #f5efe4;
     }
     .cl-wrap {
-      position: relative; z-index: 5;
-      max-width: 1180px; text-align: center; padding: 0 48px;
+      position: relative;
+      z-index: 6;
+      max-width: 1120px;
+      text-align: center;
+      padding: 0 42px;
+    }
+    .cl-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d97757;
+      margin-bottom: 18px;
     }
     .cl-title {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.4rem, 7vw, 7rem);
-      font-weight: 800; line-height: 0.96; letter-spacing: -0.04em;
+      font-size: clamp(3rem, 6.4vw, 6.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: #faf6ef;
     }
-    .cl-title em { font-family: 'Lora', serif; font-style: italic; font-weight: 500; color: #e87a5d; }
+    .cl-title em {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-weight: 500;
+      color: #e07a5f;
+    }
     .cl-sub {
-      margin: 24px auto 38px;
-      font-size: clamp(1.2rem, 1.6vw, 1.8rem);
-      line-height: 1.5; color: #cfc6b9; max-width: 780px;
+      margin: 22px auto 34px;
+      font-size: clamp(1.08rem, 1.48vw, 1.6rem);
+      line-height: 1.55;
+      color: #c8bfb2;
+      max-width: 740px;
     }
     .cl-names {
-      display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 12px 26px; padding-top: 26px;
-      border-top: 1px solid rgba(250, 246, 239, 0.22);
-      font-size: clamp(1rem, 1.15vw, 1.25rem); font-weight: 600; color: #e2d9cb;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 24px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(245, 239, 228, 0.18);
+      border-bottom: 1px solid rgba(245, 239, 228, 0.18);
     }
+    .cl-name-link {
+      background: transparent;
+      border: none;
+      color: #e5ddd0;
+      font-family: inherit;
+      font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 200ms ease;
+    }
+    .cl-name-link:hover { color: #e07a5f; }
+    .cl-back-link {
+      margin-top: 24px;
+      background: transparent;
+      border: none;
+      color: #a89f91;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 200ms ease;
+    }
+    .cl-back-link:hover { color: #faf6ef; }
 
+    /* Toast feedback */
     .toast {
       position: fixed; bottom: 24px; left: 50%;
       transform: translateX(-50%) translateY(20px);
@@ -1266,15 +1651,26 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ===================================================================== */
     @media (max-width: 980px) {
       .cover-stage, .ov-list, .split-full, .split-full.rev, .s-traits { grid-template-columns: 1fr; }
+      .cover-frame { padding: 18px 20px; }
+      .cover-sculpt { display: none; }
+      .ov-wrap { padding: 20px 22px; }
+      .ov-head { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 14px; }
+      .ov-sub { text-align: left; }
+      .ov-row { padding: 11px 8px; }
+      .ov-name { font-size: 1.15rem; }
+
       .split-full { padding: 16px 20px; gap: 14px; }
       .split-full.rev .media-pane { order: 0; }
       .split-full.rev .story-pane { order: 1; }
       .media-pane { height: 34vh; }
       .photo-canvas { max-height: 33vh; }
       .story-card { padding: 18px 20px; gap: 10px; }
-      .cover-sculpt, .rail, .w-wibu .magic-circle, .w-ceo .ceo-seal { display: none; }
+      .rail, .w-wibu .magic-circle, .w-ceo .ceo-seal { display: none; }
     }
   </style>
 </head>
@@ -1289,11 +1685,14 @@
     let savedPhotos = {};
     try { savedPhotos = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { savedPhotos = {}; }
 
+    /* =====================================================================
+       MEMBER ROSTER DATA (10 MEMBERS + SIGNATURE THEME ACCENTS & ICONS)
+       ===================================================================== */
     const MEMBERS = [
       {
-        id: 'quoc-khanh', num: '01', name: 'Nguyễn Quốc Khánh', dob: '19/11/2011', vibe: 'Anime',
+        id: 'quoc-khanh', num: '01', name: 'Nguyễn Quốc Khánh', dob: '19/11/2011', vibe: 'Anime', icon: '⚡',
         cls: 'w-anime', dark: true, rev: false, shape: 'shape-slant',
-        tagBg: '#fee2e2', tagFg: '#991b1b',
+        accent: '#ff4d4d', glow: 'rgba(255, 77, 77, 0.32)', tagBg: '#fee2e2', tagFg: '#991b1b',
         file: 'images/quoc-khanh.jpg',
         hobbies: ['Chơi game', 'Xem phim', 'Thể thao'],
         strengths: 'Hòa đồng, nhanh nhẹn, biết sửa đổi trước những sai lầm.',
@@ -1302,9 +1701,9 @@
         longGoal: '“Trở thành người giàu nhất trái đất.”'
       },
       {
-        id: 'khanh-linh', num: '02', name: 'Nguyễn Thị Khánh Linh', dob: '27/10/2011', vibe: 'Thiên nhiên',
+        id: 'khanh-linh', num: '02', name: 'Nguyễn Thị Khánh Linh', dob: '27/10/2011', vibe: 'Thiên nhiên', icon: '🌿',
         cls: 'w-nature', dark: false, rev: true, shape: 'shape-arch',
-        tagBg: '#dcfce7', tagFg: '#166534',
+        accent: '#4ade80', glow: 'rgba(74, 222, 128, 0.28)', tagBg: '#dcfce7', tagFg: '#166534',
         file: 'images/khanh-linh.jpg',
         hobbies: ['Ngắm cây', 'Chơi với chó mèo', 'Xem phim'],
         strengths: 'Hòa đồng, năng động.',
@@ -1313,9 +1712,9 @@
         longGoal: '“Trở thành bác sĩ Đông y.”'
       },
       {
-        id: 'huong-giang', num: '03', name: 'Trịnh Hương Giang', dob: '12/11/2011', vibe: 'Công chúa',
+        id: 'huong-giang', num: '03', name: 'Trịnh Hương Giang', dob: '12/11/2011', vibe: 'Công chúa', icon: '👑',
         cls: 'w-princess', dark: true, rev: false, shape: 'shape-pill',
-        tagBg: '#fce7f3', tagFg: '#9d174d',
+        accent: '#f472b6', glow: 'rgba(244, 114, 182, 0.32)', tagBg: '#fce7f3', tagFg: '#9d174d',
         file: 'images/huong-giang.jpg',
         hobbies: ['Làm bánh', 'Chơi game', 'Xem phim'],
         strengths: 'Dễ gần, hướng ngoại, biết tiếp thu và cố gắng thay đổi.',
@@ -1324,9 +1723,9 @@
         longGoal: '“Định hướng dài hạn: Đang giữ bí mật.”'
       },
       {
-        id: 'huu-long', num: '04', name: 'Nguyễn Hữu Long', dob: '07/05/2011', vibe: 'Nhẹ nhàng',
+        id: 'huu-long', num: '04', name: 'Nguyễn Hữu Long', dob: '07/05/2011', vibe: 'Nhẹ nhàng', icon: '☁️',
         cls: 'w-soft', dark: false, rev: true, shape: 'shape-soft',
-        tagBg: '#e0f2fe', tagFg: '#075985',
+        accent: '#60a5fa', glow: 'rgba(96, 165, 250, 0.3)', tagBg: '#e0f2fe', tagFg: '#075985',
         file: 'images/huu-long.jpg',
         hobbies: ['Thích học', 'Ăn'],
         strengths: 'Chăm chỉ, chăm ngoan, gọn gàng.',
@@ -1335,9 +1734,9 @@
         longGoal: '“Mục tiêu dài hạn: Đỗ đại học.”'
       },
       {
-        id: 'thanh-dat', num: '05', name: 'Nguyễn Thành Đạt', dob: '11/03/2011', vibe: 'Ngầu lòi',
+        id: 'thanh-dat', num: '05', name: 'Nguyễn Thành Đạt', dob: '11/03/2011', vibe: 'Ngầu lòi', icon: '🔥',
         cls: 'w-cool', dark: true, rev: false, shape: 'shape-chamfer',
-        tagBg: '#fef3c7', tagFg: '#92400e',
+        accent: '#fbbf24', glow: 'rgba(251, 191, 36, 0.32)', tagBg: '#fef3c7', tagFg: '#92400e',
         file: 'images/thanh-dat.jpg',
         hobbies: ['Chơi cầu lông', 'Lướt điện thoại'],
         strengths: 'Nhanh nhẹn, hòa đồng, thân thiện.',
@@ -1346,9 +1745,9 @@
         longGoal: '“Đỗ tốt nghiệp sau đó đi du học Đức 🇩🇪”'
       },
       {
-        id: 'hoang-sam', num: '06', name: 'Đinh Hoàng Sâm', dob: '14/03/2011', vibe: 'Cơ bản',
+        id: 'hoang-sam', num: '06', name: 'Đinh Hoàng Sâm', dob: '14/03/2011', vibe: 'Cơ bản', icon: '◻️',
         cls: 'w-basic', dark: false, rev: true, shape: 'shape-sharp',
-        tagBg: '#e5e5e5', tagFg: '#171717',
+        accent: '#d4d4d8', glow: 'rgba(212, 212, 216, 0.25)', tagBg: '#e5e5e5', tagFg: '#171717',
         file: 'images/hoang-sam.jpg',
         hobbies: ['Đi chơi với bạn bè'],
         strengths: 'Dễ làm quen, bắt chuyện.',
@@ -1357,9 +1756,9 @@
         longGoal: '“Mục tiêu dài hạn: Đỗ đại học.”'
       },
       {
-        id: 'dai-thanh', num: '07', name: 'Nguyễn Đại Thành', dob: '26/03/2011', vibe: 'Strongmen',
+        id: 'dai-thanh', num: '07', name: 'Nguyễn Đại Thành', dob: '26/03/2011', vibe: 'Strongmen', icon: '🏋️',
         cls: 'w-strong', dark: true, rev: false, shape: 'shape-chamfer',
-        tagBg: '#ffedd5', tagFg: '#9a3412',
+        accent: '#fb923c', glow: 'rgba(251, 146, 60, 0.34)', tagBg: '#ffedd5', tagFg: '#9a3412',
         file: 'images/dai-thanh.jpg',
         hobbies: ['Ăn uống', 'Chơi game'],
         strengths: 'Nhanh nhẹn, hòa đồng, có trách nhiệm.',
@@ -1368,9 +1767,9 @@
         longGoal: '“Đỗ đại học và làm công việc mình mong muốn.”'
       },
       {
-        id: 'anh-khoa', num: '08', name: 'Lê Anh Khoa', dob: '16/09/2011', vibe: 'Mạnh mẽ',
+        id: 'anh-khoa', num: '08', name: 'Lê Anh Khoa', dob: '16/09/2011', vibe: 'Mạnh mẽ', icon: '🎯',
         cls: 'w-power', dark: true, rev: true, shape: 'shape-chamfer',
-        tagBg: '#ecfccb', tagFg: '#3f6212',
+        accent: '#a3e635', glow: 'rgba(163, 230, 53, 0.28)', tagBg: '#ecfccb', tagFg: '#3f6212',
         file: 'images/anh-khoa.jpg',
         hobbies: ['Nhảy dây', 'Chạy bộ', 'Chơi game'],
         strengths: 'Tư duy tốt ở các môn tính toán, luôn tìm tòi học hỏi từ người giỏi hơn.',
@@ -1379,9 +1778,9 @@
         longGoal: '“Thi đỗ Học viện Kỹ thuật Quân sự.”'
       },
       {
-        id: 'van-hieu', num: '09', name: 'Đông Văn Hiếu', dob: '04/01/2011', vibe: 'Làm chủ tịch',
+        id: 'van-hieu', num: '09', name: 'Đông Văn Hiếu', dob: '04/01/2011', vibe: 'Làm chủ tịch', icon: '💼',
         cls: 'w-ceo', dark: true, rev: false, shape: 'shape-sharp',
-        tagBg: '#fef9c3', tagFg: '#854d0e',
+        accent: '#f5d061', glow: 'rgba(245, 208, 97, 0.32)', tagBg: '#fef9c3', tagFg: '#854d0e',
         file: 'images/van-hieu.jpg',
         hobbies: ['Chơi cầu lông', 'Chơi game', 'Đi du lịch'],
         strengths: 'Hoàn thành nhiệm vụ được giao, tập trung trong học tập, biết giúp đỡ người khác.',
@@ -1390,9 +1789,9 @@
         longGoal: '“Công việc thu nhập ổn định, lâu dài, cưới vợ, sinh con.”'
       },
       {
-        id: 'minh-quan', num: '10', name: 'Nguyễn Minh Quân', dob: '24/08/2011', vibe: 'Thần Wibu',
+        id: 'minh-quan', num: '10', name: 'Nguyễn Minh Quân', dob: '24/08/2011', vibe: 'Thần Wibu', icon: '⛩️',
         cls: 'w-wibu', dark: false, rev: true, shape: 'shape-circle',
-        tagBg: '#fee2e2', tagFg: '#991b1b',
+        accent: '#f87171', glow: 'rgba(248, 113, 113, 0.34)', tagBg: '#fee2e2', tagFg: '#991b1b',
         file: 'images/minh-quan.jpg',
         hobbies: ['Chơi game', 'Tính toán'],
         strengths: 'Làm việc nhóm tốt, ghi nhớ lâu.',
@@ -1402,7 +1801,9 @@
       }
     ];
 
-    /* 10 Full-Strength, Unmistakable Illustrated Theme Worlds */
+    /* =====================================================================
+       10 FULL-STRENGTH ILLUSTRATED THEME WORLDS (UNCHANGED & CRISP)
+       ===================================================================== */
     function renderThemeBg(cls) {
       if (cls === 'w-anime') {
         let rays = '';
@@ -1418,11 +1819,9 @@
           <div class="theme-bg">
             <div class="anime-halftone"></div>
             <svg class="anime-sky-rays" viewBox="0 0 1000 1000">${rays}</svg>
-            <!-- Anime Sunset Clouds & Tokyo Skyline -->
             <svg class="anime-city" viewBox="0 0 1440 340" preserveAspectRatio="none">
               <path d="M0,180 Q140,120 260,165 Q380,100 520,150 Q660,115 780,160 Q950,95 1120,145 Q1280,110 1440,155 L1440,340 L0,340 Z" fill="#ffbe76" opacity="0.28"/>
               <path d="M0,340 L0,210 L45,210 L45,160 L95,160 L95,220 L130,220 L130,130 L185,130 L185,205 L230,205 L230,155 L285,155 L285,235 L330,235 L330,110 L360,110 L360,85 L370,85 L370,110 L405,110 L405,220 L460,220 L460,175 L525,175 L525,240 L570,240 L570,145 L635,145 L635,215 L695,215 L695,180 L760,180 L760,245 L820,245 L820,130 L885,130 L885,210 L930,210 L930,165 L995,165 L995,225 L1050,225 L1050,120 L1085,120 L1098,40 L1111,120 L1145,120 L1145,210 L1210,210 L1210,155 L1280,155 L1280,225 L1340,225 L1340,140 L1400,140 L1400,200 L1440,200 L1440,340 Z" fill="#18122b"/>
-              <!-- Lit anime city windows -->
               <g fill="#ffdf78" opacity="0.72">
                 <rect x="58" y="175" width="8" height="10"/><rect x="74" y="175" width="8" height="10"/>
                 <rect x="145" y="148" width="9" height="12"/><rect x="164" y="148" width="9" height="12"/><rect x="145" y="172" width="9" height="12"/>
@@ -1453,7 +1852,6 @@
           <div class="theme-bg">
             <div class="nature-sun"></div>
             <div class="nature-rays"></div>
-            <!-- Top lush botanical branches -->
             <svg class="nature-vine v-l" viewBox="0 0 360 280" fill="none">
               <path d="M-12,8 C72,46 155,102 260,200" stroke="#1e5631" stroke-width="6" stroke-linecap="round"/>
               <path d="M42,36 C96,4 148,22 122,74 C86,90 50,74 42,36Z" fill="#2d8a4e"/>
@@ -1470,11 +1868,9 @@
               <path d="M198,126 C140,92 88,116 124,168 C160,182 190,162 198,126Z" fill="#257542"/>
               <circle cx="222" cy="58" r="8" fill="#fff7b2"/><circle cx="222" cy="58" r="3.5" fill="#f59e0b"/>
             </svg>
-            <!-- Layered Mountains, Pine Forest & Meadow -->
             <svg class="nature-scenery" viewBox="0 0 1440 480" preserveAspectRatio="none">
               <path d="M0,210 L180,95 L340,175 L540,70 L760,185 L980,85 L1210,170 L1440,95 L1440,480 L0,480 Z" fill="#6fb087" opacity="0.58"/>
               <path d="M0,255 C240,185 480,295 760,220 C1020,150 1240,250 1440,200 L1440,480 L0,480 Z" fill="#43915a" opacity="0.82"/>
-              <!-- Pine trees silhouette -->
               <g fill="#26693c">
                 <polygon points="90,260 60,340 120,340"/><polygon points="90,290 50,375 130,375"/>
                 <polygon points="165,245 130,335 200,335"/><polygon points="165,280 120,375 210,375"/>
@@ -1482,13 +1878,11 @@
                 <polygon points="1335,215 1295,325 1375,325"/><polygon points="1335,260 1285,380 1385,380"/>
               </g>
               <path d="M0,345 C320,285 680,385 1040,320 C1240,285 1360,330 1440,310 L1440,480 L0,480 Z" fill="#1e5c33"/>
-              <!-- Little meadow flowers -->
               <g fill="#fff8c9">
                 <circle cx="240" cy="390" r="5"/><circle cx="290" cy="415" r="4"/><circle cx="460" cy="405" r="5"/>
                 <circle cx="880" cy="385" r="5"/><circle cx="940" cy="420" r="4"/><circle cx="1120" cy="395" r="5"/>
               </g>
             </svg>
-            <!-- Animated Butterflies -->
             <svg class="butterfly" style="left:44vw;top:14vh;--sz:42px;--sp:8s;" viewBox="0 0 64 54">
               <path d="M32,28 C16,4 0,10 6,28 C10,38 22,36 32,30 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
               <path d="M32,28 C48,4 64,10 58,28 C54,38 42,36 32,30 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
@@ -1520,14 +1914,11 @@
           <div class="theme-bg">
             <div class="pr-moon"></div>
             <div class="pr-gold-frame"></div>
-            <!-- Fairytale Castle with Lit Golden Windows -->
             <svg class="pr-castle" viewBox="0 0 540 420" fill="none">
               <path d="M30,420 L30,250 L54,250 L54,178 L78,108 L102,178 L102,250 L146,250 L146,162 L176,84 L206,162 L206,216 L242,216 L242,118 L270,24 L298,118 L298,216 L334,216 L334,162 L364,84 L394,162 L394,250 L438,250 L438,178 L462,108 L486,178 L486,250 L510,250 L510,420 Z" fill="#5b1c5c"/>
-              <!-- Flags on spires -->
               <path d="M270,24 L270,4 L298,12 L270,20" fill="#ffd166"/>
               <path d="M176,84 L176,66 L198,73 L176,80" fill="#ffd166"/>
               <path d="M364,84 L364,66 L386,73 L364,80" fill="#ffd166"/>
-              <!-- Glowing Castle Windows & Arch Gate -->
               <g fill="#ffe89e">
                 <rect x="260" y="135" width="20" height="32" rx="10"/>
                 <rect x="167" y="180" width="18" height="28" rx="9"/>
@@ -1596,7 +1987,6 @@
               <line x1="-60" y1="260" x2="1520" y2="20" stroke="url(#neonRedGold)" stroke-width="4"/>
               <line x1="-60" y1="286" x2="1520" y2="46" stroke="#ffbe0b" stroke-opacity="0.55" stroke-width="1.5"/>
               <line x1="-60" y1="820" x2="1520" y2="540" stroke="url(#neonRedGold)" stroke-width="3"/>
-              <!-- Cyber Lightning Bolt Accent -->
               <polyline points="1220,30 1160,150 1210,150 1135,280" stroke="#ffbe0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
               <polyline points="1220,30 1160,150 1210,150 1135,280" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
             </svg>
@@ -1636,15 +2026,12 @@
             <div class="strong-mesh"></div>
             <div class="strong-hazard top"></div>
             <div class="strong-hazard bot"></div>
-            <!-- Giant Heavy Barbell Silhouette -->
             <svg class="strong-barbell" viewBox="0 0 900 320" fill="#ff6b00">
               <rect x="190" y="146" width="520" height="28" rx="6"/>
-              <!-- Left weight plates -->
               <rect x="150" y="42" width="44" height="236" rx="10"/>
               <rect x="94" y="68" width="42" height="184" rx="10"/>
               <rect x="44" y="98" width="36" height="124" rx="8"/>
               <rect x="10" y="138" width="30" height="44" rx="6"/>
-              <!-- Right weight plates -->
               <rect x="706" y="42" width="44" height="236" rx="10"/>
               <rect x="764" y="68" width="42" height="184" rx="10"/>
               <rect x="820" y="98" width="36" height="124" rx="8"/>
@@ -1658,14 +2045,12 @@
       if (cls === 'w-power') {
         return `
           <div class="theme-bg">
-            <!-- Subtle Military Camouflage Shapes -->
             <svg class="power-camo" viewBox="0 0 1440 900" preserveAspectRatio="none">
               <path d="M-40,0 L420,0 C390,140 240,180 180,290 C100,360 20,270 -40,340 Z" fill="#1b3320"/>
               <path d="M640,0 L1180,0 C1120,160 980,220 840,180 C720,140 690,80 640,0 Z" fill="#16291b"/>
               <path d="M980,460 C1120,380 1320,420 1480,360 L1480,900 L1020,900 C1060,720 860,560 980,460 Z" fill="#192e1e"/>
               <path d="M360,540 C520,460 680,520 740,660 C800,800 620,900 460,900 L220,900 C260,740 220,620 360,540 Z" fill="#122417"/>
             </svg>
-            <!-- Topographic Map Lines -->
             <svg class="power-topo" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
               <path d="M-60,180 C200,80 420,280 720,150 C980,30 1200,220 1500,120" stroke="#4ade80" stroke-width="1.4"/>
               <path d="M-60,260 C220,160 460,360 760,230 C1020,110 1240,300 1500,200" stroke="#4ade80" stroke-width="1.2"/>
@@ -1696,7 +2081,6 @@
         }
         return `
           <div class="theme-bg">
-            <!-- Art Deco Sunburst & Luxury Gold Border -->
             <svg class="ceo-artdeco" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
               <rect x="22" y="22" width="1396" height="856" stroke="#e5be67" stroke-width="2"/>
               <rect x="34" y="34" width="1372" height="832" stroke="#e5be67" stroke-width="0.9" stroke-opacity="0.7"/>
@@ -1709,7 +2093,6 @@
                 <line x1="1380" y1="80" x2="1380" y2="440"/>
               </g>
             </svg>
-            <!-- Luxury Skyscraper Skyline with Lit Golden Windows -->
             <svg class="ceo-skyline" viewBox="0 0 1440 320" preserveAspectRatio="none">
               <path d="M0,320 L0,210 L70,210 L70,150 L140,150 L140,220 L210,220 L210,120 L280,120 L280,200 L350,200 L350,160 L430,160 L430,230 L510,230 L510,135 L585,135 L585,220 L645,220 L645,95 L680,62 L715,95 L715,215 L775,215 L775,55 L845,55 L845,195 L905,195 L905,115 L970,115 L970,210 L1015,210 L1015,38 L1045,10 L1075,38 L1075,200 L1135,200 L1135,105 L1215,105 L1215,220 L1275,220 L1275,70 L1355,70 L1355,190 L1440,190 L1440,320 Z" fill="#070b15"/>
               <g fill="#f7d57c" opacity="0.65">
@@ -1744,12 +2127,9 @@
           <div class="theme-bg">
             <div class="wibu-sun"></div>
             <div class="wibu-banner">神ウィブ</div>
-            <!-- Mt. Fuji + Vermilion Torii Gate + Japanese Great Wave -->
             <svg class="wibu-fuji-torii" viewBox="0 0 1440 480" preserveAspectRatio="none">
-              <!-- Mt. Fuji -->
               <polygon points="80,460 390,130 470,130 780,460" fill="#2a406e" opacity="0.88"/>
               <polygon points="390,130 470,130 538,204 494,192 465,214 430,192 396,214 366,192 322,204" fill="#fffaf0"/>
-              <!-- Iconic Vermilion Torii Gate -->
               <g fill="#c92a2a" stroke="#16223d" stroke-width="3">
                 <path d="M50,210 Q240,242 430,210 L446,184 Q240,212 34,184 Z"/>
                 <rect x="74" y="246" width="332" height="22" rx="4"/>
@@ -1757,7 +2137,6 @@
                 <rect x="118" y="212" width="28" height="268"/>
                 <rect x="334" y="212" width="28" height="268"/>
               </g>
-              <!-- Rolling Japanese Wave (Ukiyo-e style) -->
               <path d="M0,380 C160,320 300,430 480,360 C660,290 820,420 1020,350 C1180,295 1320,375 1440,335 L1440,480 L0,480 Z" fill="#1b335c"/>
               <path d="M0,415 C180,365 340,460 540,400 C740,340 900,455 1120,395 C1280,350 1370,410 1440,385 L1440,480 L0,480 Z" fill="#112240"/>
               <path d="M0,380 C160,320 300,430 480,360 C660,290 820,420 1020,350 C1180,295 1320,375 1440,335" fill="none" stroke="#fff6e8" stroke-width="5" stroke-dasharray="24 14" opacity="0.85"/>
@@ -1827,6 +2206,10 @@
       return '';
     }
 
+    function getInitials(name) {
+      return name.split(' ').slice(-2).map(w => w[0]).join('');
+    }
+
     let activeIndex = 0;
     let pickTargetId = null;
 
@@ -1838,31 +2221,107 @@
       showToast._tm = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
+    /* =====================================================================
+       BUILD PRESENTATION DOM (ANIMATED COVER + CLEAN ROSTER + 10 WORLDS)
+       ===================================================================== */
     function buildStream() {
       const stream = document.getElementById('stream');
       const rail = document.getElementById('rail');
       const total = MEMBERS.length + 3;
 
       let html = `
+        <!-- CHAPTER 0: CLEAN COVER WITH ANIMATED SILK-RIBBON BACKDROP -->
         <section class="chapter ch-cover in-view" data-ch="0" data-dark="0">
-          <div class="theme-bg"><div class="cover-grid-bg"></div></div>
-          <div class="cover-stage">
-            <div>
-              <div class="cover-eyebrow ch-anim d1">Hoạt Động Trải Nghiệm · 2026</div>
-              <h1 class="cover-h1 ch-anim d2">Chào mừng đến<br/><em>tổ mình</em></h1>
-              <p class="cover-desc ch-anim d3">Mười cá tính, mười thế giới riêng biệt — cùng góp mặt trong một cuốn ấn phẩm số giới thiệu thành viên của tổ.</p>
-            </div>
-            <div class="cover-sculpt ch-anim d3">
-              <div class="cover-giant-num">10</div>
-              <div class="cover-sculpt-sub">Mười câu chuyện nhỏ,<br/>một tập thể chung.</div>
-            </div>
+          <div class="theme-bg">
+            <div class="cover-paper-lines"></div>
+            <div class="warm-wash" style="width:46vw;height:46vw;top:-14vh;right:-8vw;background:#f3c4a4;--wspd:16s;--wx:-5vw;--wy:5vh;"></div>
+            <div class="warm-wash" style="width:40vw;height:40vw;bottom:-14vh;left:-6vw;background:#c9dec4;--wspd:21s;--wx:5vw;--wy:-5vh;"></div>
+            <div class="warm-wash" style="width:32vw;height:32vw;top:24vh;left:34vw;background:#f3dfa8;opacity:0.42;--wspd:24s;--wx:-4vw;--wy:4vh;"></div>
+            <canvas class="bg-canvas" id="coverCanvas" aria-hidden="true"></canvas>
           </div>
-          <div class="scroll-cue">Cuộn xuống hoặc nhấn ↓</div>
+          <div class="subtle-marquee" style="bottom:8vh;">
+            <div class="subtle-marquee-track">HOẠT ĐỘNG TRẢI NGHIỆM · 10 GƯƠNG MẶT · TỔ MÌNH · 2026 ·&nbsp;HOẠT ĐỘNG TRẢI NGHIỆM · 10 GƯƠNG MẶT · TỔ MÌNH · 2026 ·&nbsp;</div>
+          </div>
+
+          <div class="cover-frame">
+            <header class="cover-topbar ch-anim d1">
+              <span>Hoạt Động Trải Nghiệm · <strong>2026</strong></span>
+              <span>Ấn Phẩm Giới Thiệu Thành Viên</span>
+            </header>
+
+            <div class="cover-stage">
+              <div>
+                <div class="cover-eyebrow ch-anim d1">Hoạt Động Trải Nghiệm · 2026</div>
+                <h1 class="cover-h1 ch-anim d2">Chào mừng đến<br/><em>tổ mình</em></h1>
+                <p class="cover-desc ch-anim d3">Mười cá tính, mười thế giới riêng biệt — cùng góp mặt trong một cuốn ấn phẩm số giới thiệu thành viên của tổ.</p>
+              </div>
+              <div class="cover-sculpt ch-anim d3">
+                <button type="button" class="dossier-stack" data-goto="1" title="Mở tập hồ sơ 10 thành viên">
+                  <div class="dossier-sheet s-back-3"></div>
+                  <div class="dossier-sheet s-back-2">
+                    <span class="dossier-tab t1">01</span>
+                    <span class="dossier-tab t2">05</span>
+                    <span class="dossier-tab t3">10</span>
+                  </div>
+                  <div class="dossier-sheet s-back-1"></div>
+                  <div class="dossier-top">
+                    <svg class="dossier-clip" viewBox="0 0 28 52" fill="none" aria-hidden="true">
+                      <path d="M10 38V13C10 7.5 14 4 19 4C23.5 4 26 7.5 26 12.5V39C26 45.5 21 50 14.5 50C8 50 3 45.5 3 39V15" stroke="#575049" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <div class="dossier-head">
+                      <span>Hồ Sơ Tổ</span>
+                      <strong>No. 01—10</strong>
+                    </div>
+                    <div class="dossier-center">
+                      <div class="dossier-num-row">
+                        <span class="dossier-num">10</span>
+                        <span class="dossier-unit">hồ sơ</span>
+                      </div>
+                      <p class="dossier-caption">Mười câu chuyện nhỏ,<br/>một tập thể chung.</p>
+                    </div>
+                    <div class="dossier-stamp">Tập Thể · 2026</div>
+                    <div class="dossier-meta">
+                      <div class="dossier-meta-line">
+                        <span>Số lượng</span>
+                        <strong>10 thành viên</strong>
+                      </div>
+                      <div class="dossier-meta-line">
+                        <span>Chủ đề</span>
+                        <strong>10 phong cách riêng</strong>
+                      </div>
+                      <div class="dossier-meta-line">
+                        <span>Thao tác</span>
+                        <strong>Mở mục lục →</strong>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <footer class="cover-bottombar ch-anim d4">
+              <span>01 — 10 Thành Viên</span>
+              <button type="button" class="cover-scroll-btn" data-goto="1">Cuộn xuống hoặc nhấn ↓</button>
+            </footer>
+          </div>
         </section>
 
+        <!-- CHAPTER 1: CLEAN 2-COLUMN ROSTER WITH ANIMATED CONTOUR BACKDROP -->
         <section class="chapter ch-overview" data-ch="1" data-dark="0">
+          <div class="theme-bg">
+            <div class="cover-paper-lines"></div>
+            <div class="warm-wash" style="width:42vw;height:42vw;top:-12vh;left:-6vw;background:#eccdb2;--wspd:19s;--wx:5vw;--wy:4vh;"></div>
+            <div class="warm-wash" style="width:38vw;height:38vw;bottom:-12vh;right:-6vw;background:#cfe0cc;--wspd:22s;--wx:-5vw;--wy:-4vh;"></div>
+            <canvas class="bg-canvas" id="overviewCanvas" aria-hidden="true"></canvas>
+          </div>
           <div class="ov-wrap">
-            <h2 class="ov-title ch-anim d1">Đội hình 10 thành viên</h2>
+            <div class="ov-head ch-anim d1">
+              <div>
+                <div class="ov-kicker">Mục Lục · 01 — 10</div>
+                <h2 class="ov-title">Đội hình 10 thành viên</h2>
+              </div>
+              <p class="ov-sub">Bấm vào tên để đi thẳng tới phần giới thiệu</p>
+            </div>
             <div class="ov-list ch-anim d2">
               ${MEMBERS.map((m, i) => `
                 <button type="button" class="ov-row" data-goto="${i + 2}">
@@ -1878,9 +2337,10 @@
         </section>
       `;
 
+      /* CHAPTERS 2–11: 10 BESPOKE MEMBER WORLDS */
       MEMBERS.forEach((m, i) => {
         const chIdx = i + 2;
-        const initials = m.name.split(' ').slice(-2).map(w => w[0]).join('');
+        const initials = getInitials(m.name);
         html += `
           <section class="chapter ${m.cls}" data-ch="${chIdx}" data-dark="${m.dark ? '1' : '0'}">
             ${renderThemeBg(m.cls)}
@@ -1933,14 +2393,19 @@
         `;
       });
 
+      /* CHAPTER 12: CLEAN EDITORIAL BACK-COVER CLOSING */
       html += `
         <section class="chapter ch-closing" data-ch="${total - 1}" data-dark="1">
           <div class="cl-wrap">
+            <div class="cl-kicker ch-anim d1">Hoạt Động Trải Nghiệm · 2026</div>
             <h2 class="cl-title ch-anim d1">Cảm ơn cô và các bạn<br/>đã <em>lắng nghe</em></h2>
             <p class="cl-sub ch-anim d2">Mười gương mặt, mười sắc thái khác nhau nhưng luôn đồng hành cùng nhau. Chúc cả tổ đạt được những mục tiêu đã đặt ra!</p>
             <div class="cl-names ch-anim d3">
-              ${MEMBERS.map(m => `<span>${m.name}</span>`).join('')}
+              ${MEMBERS.map((m, i) => `
+                <button type="button" class="cl-name-link" data-goto="${i + 2}">${m.name}</button>
+              `).join('')}
             </div>
+            <button type="button" class="cl-back-link ch-anim d4" data-goto="0">↑ Quay lại trang đầu</button>
           </div>
         </section>
       `;
@@ -1955,20 +2420,25 @@
       MEMBERS.forEach(m => loadPhoto(m.id));
     }
 
+    /* =====================================================================
+       PHOTO LOADING FOR THE 10 MEMBER PRESENTATION SLIDES
+       ===================================================================== */
     function loadPhoto(id) {
       const m = MEMBERS.find(x => x.id === id);
       const box = document.getElementById(`pc-${id}`);
       const img = document.getElementById(`img-${id}`);
       if (!m || !box || !img) return;
+
+      const src = savedPhotos[id] || m.file;
       if (savedPhotos[id]) {
         img.onerror = null;
-        img.src = savedPhotos[id];
+        img.src = src;
         box.classList.add('has-photo');
         return;
       }
       img.onload = () => box.classList.add('has-photo');
       img.onerror = () => box.classList.remove('has-photo');
-      img.src = m.file;
+      img.src = src;
     }
 
     function handleUpload(file, id) {
@@ -2004,12 +2474,18 @@
       chapters[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    /* =====================================================================
+       INTERACTIONS: SCROLL OBSERVER, NAVIGATION, KEYBOARD & PHOTO UPLOAD
+       ===================================================================== */
     function bindInteractions() {
       const stream = document.getElementById('stream');
       const rail = document.getElementById('rail');
       const chapters = Array.from(document.querySelectorAll('.chapter'));
       const dots = Array.from(document.querySelectorAll('.rail-dot'));
 
+      if (!stream || !rail || !chapters.length) return;
+
+      // Track active slide to trigger entrance animations, nav dots & dark rail mode
       const io = new IntersectionObserver(entries => {
         entries.forEach(en => {
           if (en.isIntersecting) {
@@ -2021,34 +2497,47 @@
           }
         });
       }, { root: stream, threshold: 0.52 });
+
       chapters.forEach(c => io.observe(c));
 
+      // Handle jump-to-slide buttons and click-to-pick member photo
       document.body.addEventListener('click', e => {
         const go = e.target.closest('[data-goto]');
-        if (go) { scrollToChapter(Number(go.getAttribute('data-goto'))); return; }
+        if (go) {
+          scrollToChapter(Number(go.getAttribute('data-goto')));
+          return;
+        }
         const pick = e.target.closest('[data-pick]');
         if (pick) {
           pickTargetId = pick.getAttribute('data-pick');
-          document.getElementById('fileInput').click();
+          const fileInput = document.getElementById('fileInput');
+          if (fileInput) fileInput.click();
         }
       });
 
-      document.getElementById('fileInput').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (f && pickTargetId) handleUpload(f, pickTargetId);
-        e.target.value = '';
-      });
+      // File input upload handler
+      const fileInput = document.getElementById('fileInput');
+      if (fileInput) {
+        fileInput.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (f && pickTargetId) handleUpload(f, pickTargetId);
+          e.target.value = '';
+        });
+      }
 
+      // Drag-and-drop photo replacement on member photo frames
       document.body.addEventListener('dragover', e => {
         const pick = e.target.closest('[data-pick]');
         if (!pick) return;
         e.preventDefault();
         pick.classList.add('is-dragover');
       });
+
       document.body.addEventListener('dragleave', e => {
         const pick = e.target.closest('[data-pick]');
         if (pick) pick.classList.remove('is-dragover');
       });
+
       document.body.addEventListener('drop', e => {
         const pick = e.target.closest('[data-pick]');
         if (!pick) return;
@@ -2058,6 +2547,7 @@
         if (f) handleUpload(f, pick.getAttribute('data-pick'));
       });
 
+      // Keyboard slide navigation
       window.addEventListener('keydown', e => {
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
           e.preventDefault();
@@ -2065,15 +2555,164 @@
         } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
           e.preventDefault();
           scrollToChapter(activeIndex - 1);
-        } else if (e.key === 'f' || e.key === 'F') {
-          if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
-          else document.exitFullscreen && document.exitFullscreen().catch(() => {});
         }
       });
     }
 
-    buildStream();
-    bindInteractions();
+    /* =====================================================================
+       SMOOTH KINETIC SILK-RIBBON & CONTOUR CANVAS BACKDROPS (SLIDES 0 & 1)
+       ===================================================================== */
+    function initBackdropCanvases() {
+      const coverCanvas = document.getElementById('coverCanvas');
+      const overviewCanvas = document.getElementById('overviewCanvas');
+      if (!coverCanvas || !overviewCanvas) return;
+
+      const cCtx = coverCanvas.getContext('2d');
+      const oCtx = overviewCanvas.getContext('2d');
+      let cw = 0, ch = 0, ow = 0, oh = 0;
+
+      // Subtle floating paper/ink motes for Slide 0
+      const motes = Array.from({ length: 24 }, (_, i) => ({
+        x: (i * 0.043 + 0.03) % 1,
+        y: (i * 0.071 + 0.08) % 1,
+        r: 2.2 + (i % 4) * 1.4,
+        vy: 0.00018 + (i % 5) * 0.00005,
+        phase: i * 0.9,
+        color: i % 3 === 0
+          ? 'rgba(194, 81, 50, 0.28)'
+          : i % 3 === 1
+            ? 'rgba(58, 118, 80, 0.24)'
+            : 'rgba(196, 140, 48, 0.26)'
+      }));
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const cRect = coverCanvas.parentElement.getBoundingClientRect();
+        cw = Math.max(1, cRect.width);
+        ch = Math.max(1, cRect.height);
+        coverCanvas.width = Math.round(cw * dpr);
+        coverCanvas.height = Math.round(ch * dpr);
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const oRect = overviewCanvas.parentElement.getBoundingClientRect();
+        ow = Math.max(1, oRect.width);
+        oh = Math.max(1, oRect.height);
+        overviewCanvas.width = Math.round(ow * dpr);
+        overviewCanvas.height = Math.round(oh * dpr);
+        oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // Draw flowing silk wave ribbons on Slide 0 (Cover)
+      function drawCover(t) {
+        cCtx.clearRect(0, 0, cw, ch);
+
+        const ribbonGroups = [
+          { baseY: 0.24, amp: ch * 0.065, freq: 0.0022, speed: 0.55, count: 6, gap: 11, color: '194, 81, 50', alpha: 0.19 },
+          { baseY: 0.62, amp: ch * 0.08, freq: 0.0018, speed: -0.42, count: 7, gap: 12, color: '48, 108, 72', alpha: 0.16 },
+          { baseY: 0.80, amp: ch * 0.055, freq: 0.0026, speed: 0.36, count: 5, gap: 10, color: '188, 132, 42', alpha: 0.18 }
+        ];
+
+        ribbonGroups.forEach((g, gi) => {
+          for (let line = 0; line < g.count; line++) {
+            const frac = line / g.count;
+            cCtx.beginPath();
+            for (let x = -20; x <= cw + 20; x += 24) {
+              const wave1 = Math.sin(x * g.freq + t * g.speed + line * 0.28 + gi * 1.6) * g.amp;
+              const wave2 = Math.cos(x * g.freq * 0.52 - t * g.speed * 0.7 + line * 0.18) * (g.amp * 0.45);
+              const y = ch * g.baseY + wave1 + wave2 + (line - g.count / 2) * g.gap;
+              if (x === -20) cCtx.moveTo(x, y);
+              else cCtx.lineTo(x, y);
+            }
+            const a = g.alpha * (1 - frac * 0.45);
+            cCtx.strokeStyle = `rgba(${g.color}, ${a.toFixed(3)})`;
+            cCtx.lineWidth = line === 0 ? 2.1 : 1.15;
+            cCtx.stroke();
+          }
+        });
+
+        // Gentle drifting warm motes
+        motes.forEach(m => {
+          m.y -= m.vy;
+          if (m.y < -0.04) m.y = 1.04;
+          const mx = (m.x + Math.sin(t * 0.6 + m.phase) * 0.014) * cw;
+          const my = m.y * ch;
+          cCtx.beginPath();
+          cCtx.arc(mx, my, m.r, 0, Math.PI * 2);
+          cCtx.fillStyle = m.color;
+          cCtx.fill();
+        });
+      }
+
+      // Draw calm topographic contour currents on Slide 1 (Overview)
+      function drawOverview(t) {
+        oCtx.clearRect(0, 0, ow, oh);
+
+        const contourBands = [
+          { y0: 0.14, amp: oh * 0.048, speed: 0.35, color: '194, 81, 50', alpha: 0.16, count: 5 },
+          { y0: 0.88, amp: oh * 0.055, speed: -0.32, color: '48, 108, 72', alpha: 0.17, count: 6 }
+        ];
+
+        contourBands.forEach((b, bi) => {
+          for (let i = 0; i < b.count; i++) {
+            oCtx.beginPath();
+            for (let x = -20; x <= ow + 20; x += 26) {
+              const y = oh * b.y0
+                + Math.sin(x * 0.0024 + t * b.speed + i * 0.32 + bi) * b.amp
+                + Math.cos(x * 0.0012 - t * 0.25 + i * 0.2) * (b.amp * 0.5)
+                + (i - b.count / 2) * 13;
+              if (x === -20) oCtx.moveTo(x, y);
+              else oCtx.lineTo(x, y);
+            }
+            oCtx.strokeStyle = `rgba(${b.color}, ${(b.alpha * (1 - i * 0.1)).toFixed(3)})`;
+            oCtx.lineWidth = i === 0 ? 1.8 : 1.1;
+            oCtx.stroke();
+          }
+        });
+
+        // Soft pulsing editorial corner arcs
+        const corners = [
+          { x: ow * 0.94, y: oh * 0.12, r: Math.min(ow, oh) * 0.22, col: 'rgba(194, 81, 50, 0.13)' },
+          { x: ow * 0.06, y: oh * 0.90, r: Math.min(ow, oh) * 0.20, col: 'rgba(48, 108, 72, 0.13)' }
+        ];
+        corners.forEach((c, idx) => {
+          for (let k = 0; k < 3; k++) {
+            const radius = c.r * (0.55 + k * 0.28) + Math.sin(t * 0.7 + k + idx) * 8;
+            oCtx.beginPath();
+            oCtx.arc(c.x, c.y, Math.max(10, radius), 0, Math.PI * 2);
+            oCtx.strokeStyle = c.col;
+            oCtx.lineWidth = 1.2;
+            oCtx.stroke();
+          }
+        });
+      }
+
+      resizeAll();
+      window.addEventListener('resize', resizeAll);
+
+      function loop(now) {
+        const t = now * 0.001;
+        // Render only when on Slide 0 or Slide 1 to keep CPU super light
+        if (activeIndex === 0) drawCover(t);
+        else if (activeIndex === 1) drawOverview(t);
+        requestAnimationFrame(loop);
+      }
+
+      // Draw initial frames immediately so both slides look alive on first paint
+      drawCover(0);
+      drawOverview(0);
+      requestAnimationFrame(loop);
+    }
+
+    window.onload = function () {
+      try {
+        buildStream();
+        bindInteractions();
+        initBackdropCanvases();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    };
   </script>
 </body>
 </html>
