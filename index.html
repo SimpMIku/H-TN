@@ -6,7 +6,7 @@
   <title>Tập Thể 10 Gương Mặt · Hoạt Động Trải Nghiệm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lora:ital,wght@0,500;0,700;1,500;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Chakra+Petch:wght@500;600;700&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;700&family=Lora:ital,wght@0,500;0,700;1,500;1,700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,13 +14,12 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: 'Manrope', system-ui, sans-serif;
-      background: #faf7f2;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: #141210;
       color: #1c1917;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Vertical Snap-Scroll Documentary Stream (completely different from horizontal PowerPoint!) */
     .stream {
       width: 100vw;
       height: 100vh;
@@ -44,8 +43,7 @@
       justify-content: center;
     }
 
-    /* Living organic morphing backdrop waves (CSS GPU-accelerated, NOT particle dots!) */
-    .living-bg {
+    .theme-bg {
       position: absolute;
       inset: 0;
       overflow: hidden;
@@ -53,132 +51,163 @@
       z-index: 0;
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
-      filter: blur(68px);
-      opacity: 0.55;
-      animation: morphDrift var(--spd, 18s) ease-in-out infinite alternate;
-      will-change: transform, border-radius;
-    }
-
-    @keyframes morphDrift {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-        border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
-      }
-      50% {
-        border-radius: 60% 40% 44% 56% / 38% 60% 40% 62%;
-      }
-      100% {
-        transform: translate3d(var(--tx, 6vw), var(--ty, -5vh), 0) scale(1.16) rotate(24deg);
-        border-radius: 38% 62% 52% 48% / 58% 40% 60% 42%;
-      }
-    }
-
-    /* Slow kinetic background typography ribbon */
-    .marquee-band {
-      position: absolute;
-      left: 0;
-      right: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.065;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: clamp(7rem, 15vw, 15rem);
-      line-height: 0.9;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
-    .marquee-track {
-      display: inline-block;
-      animation: slideMarquee var(--mspd, 34s) linear infinite;
-    }
-    @keyframes slideMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Left slim vertical chapter rail */
+    /* Left vertical nav rail */
     .rail {
       position: fixed;
-      left: 18px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 80;
+      z-index: 90;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 12px 7px;
+      gap: 9px;
+      padding: 11px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      opacity: 0.45;
-      transition: opacity 240ms ease;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      opacity: 0.6;
+      transition: opacity 240ms ease, background 300ms ease, border-color 300ms ease;
     }
     .rail:hover { opacity: 1; }
+    .rail.is-dark {
+      background: rgba(12, 12, 16, 0.68);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
     .rail-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       border: none;
-      background: rgba(28, 25, 23, 0.28);
+      background: rgba(28, 25, 23, 0.34);
       cursor: pointer;
       transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .rail-dot.is-now {
-      height: 28px;
-      background: #1c1917;
-    }
+    .rail.is-dark .rail-dot { background: rgba(255, 255, 255, 0.38); }
+    .rail-dot.is-now { height: 26px; background: #1c1917; }
+    .rail.is-dark .rail-dot.is-now { background: #ffffff; }
 
-    /* Reveal animation when chapter enters viewport */
+    /* Reveal animation */
     .ch-anim {
       opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(30px);
+      transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .chapter.in-view .ch-anim { opacity: 1; transform: translateY(0); }
-    .chapter.in-view .d1 { transition-delay: 80ms; }
-    .chapter.in-view .d2 { transition-delay: 180ms; }
-    .chapter.in-view .d3 { transition-delay: 280ms; }
-    .chapter.in-view .d4 { transition-delay: 380ms; }
+    .chapter.in-view .d1 { transition-delay: 60ms; }
+    .chapter.in-view .d2 { transition-delay: 150ms; }
+    .chapter.in-view .d3 { transition-delay: 240ms; }
+    .chapter.in-view .d4 { transition-delay: 330ms; }
 
     /* =====================================================================
-       CHAPTER 0: COVER — Full-Bleed Architectural Split Light/Warm
+       SHARED KEYFRAMES
+       ===================================================================== */
+    @keyframes bobDown {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.7; }
+      50% { transform: translate(-50%, 8px); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.3) rotate(20deg); }
+    }
+    @keyframes driftCloud {
+      0% { transform: translateX(-6%); }
+      50% { transform: translateX(7%); }
+      100% { transform: translateX(-6%); }
+    }
+    @keyframes driftCloudRev {
+      0% { transform: translateX(6%); }
+      50% { transform: translateX(-7%); }
+      100% { transform: translateX(6%); }
+    }
+    @keyframes petalFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.92; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(var(--px, -18vw), 108vh, 0) rotate(340deg); opacity: 0; }
+    }
+    @keyframes sparkRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      15% { opacity: 1; }
+      80% { opacity: 0.8; }
+      100% { transform: translate3d(var(--ex, 28px), -95vh, 0) scale(1.3); opacity: 0; }
+    }
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+    @keyframes flutter {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+      25% { transform: translate3d(24px, -18px, 0) rotate(8deg); }
+      50% { transform: translate3d(48px, 4px, 0) rotate(-4deg); }
+      75% { transform: translate3d(20px, 16px, 0) rotate(6deg); }
+    }
+    @keyframes sheenMove {
+      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      45% { opacity: 0.55; }
+      100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+    @keyframes blipPing {
+      0%, 100% { transform: scale(0.8); opacity: 0.3; }
+      50% { transform: scale(1.8); opacity: 1; }
+    }
+
+    /* =====================================================================
+       CHAPTER 0: COVER & CHAPTER 1: OVERVIEW
        ===================================================================== */
     .ch-cover {
-      background: #faf6ef;
+      background: radial-gradient(circle at 82% 20%, #f9e1cc 0%, #faf6ef 52%, #efe7d8 100%);
       color: #1c1917;
+    }
+    .cover-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(28, 25, 23, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 25, 23, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
     .cover-stage {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1480px;
-      padding: 0 clamp(48px, 6vw, 100px);
+      max-width: 1460px;
+      padding: 0 clamp(48px, 6vw, 96px);
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
       gap: 60px;
       align-items: center;
     }
     .cover-eyebrow {
-      font-size: clamp(1rem, 1.2vw, 1.35rem);
-      font-weight: 700;
+      font-size: clamp(1rem, 1.2vw, 1.3rem);
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #c25132;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .cover-h1 {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.6rem, 6.8vw, 6.8rem);
+      font-size: clamp(3.6rem, 6.8vw, 6.6rem);
       font-weight: 800;
-      line-height: 0.92;
+      line-height: 0.94;
       letter-spacing: -0.04em;
     }
     .cover-h1 em {
@@ -188,11 +217,11 @@
       color: #c25132;
     }
     .cover-desc {
-      margin-top: 28px;
-      font-size: clamp(1.25rem, 1.65vw, 1.85rem);
+      margin-top: 24px;
+      font-size: clamp(1.2rem, 1.55vw, 1.75rem);
       line-height: 1.55;
       color: #575049;
-      max-width: 680px;
+      max-width: 660px;
     }
     .cover-sculpt {
       display: flex;
@@ -212,12 +241,12 @@
       margin-top: 18px;
       font-family: 'Lora', serif;
       font-style: italic;
-      font-size: clamp(1.3rem, 1.7vw, 1.9rem);
+      font-size: clamp(1.25rem, 1.65vw, 1.85rem);
       color: #575049;
     }
     .scroll-cue {
       position: absolute;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 6;
@@ -226,87 +255,63 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #78716c;
-      display: flex;
-      align-items: center;
-      gap: 10px;
       animation: bobDown 2.2s ease-in-out infinite;
     }
-    @keyframes bobDown {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.65; }
-      50% { transform: translate(-50%, 7px); opacity: 1; }
-    }
 
-    /* =====================================================================
-       CHAPTER 1: OVERVIEW — Editorial Typographic Directory (NO Card Grid!)
-       ===================================================================== */
     .ch-overview {
-      background: #f5f0e6;
+      background: linear-gradient(135deg, #f6f1e7 0%, #ede6d7 100%);
       color: #1c1917;
     }
     .ov-wrap {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1480px;
-      padding: 0 clamp(54px, 6vw, 100px);
-    }
-    .ov-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: clamp(20px, 3vh, 36px);
+      max-width: 1460px;
+      padding: 0 clamp(54px, 6vw, 96px);
     }
     .ov-title {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-size: clamp(2.6rem, 4.8vw, 4.6rem);
       font-weight: 800;
       letter-spacing: -0.03em;
+      margin-bottom: clamp(18px, 2.8vh, 32px);
     }
     .ov-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0 clamp(40px, 5vw, 90px);
+      gap: 0 clamp(36px, 5vw, 84px);
     }
     .ov-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      padding: clamp(14px, 1.8vh, 22px) 6px;
+      gap: 16px;
+      padding: clamp(13px, 1.7vh, 20px) 8px;
       border-bottom: 1.5px solid rgba(28, 25, 23, 0.16);
       background: transparent;
-      border-left: none;
-      border-right: none;
-      border-top: none;
+      border-left: none; border-right: none; border-top: none;
       cursor: pointer;
       text-align: left;
       width: 100%;
-      transition: padding-left 240ms ease, border-color 240ms ease;
+      transition: padding-left 220ms ease, border-color 220ms ease;
     }
-    .ov-row:hover {
-      padding-left: 18px;
-      border-bottom-color: #c25132;
-    }
-    .ov-left {
-      display: flex;
-      align-items: baseline;
-      gap: 18px;
-    }
+    .ov-row:hover { padding-left: 16px; border-bottom-color: #c25132; }
+    .ov-left { display: flex; align-items: baseline; gap: 16px; }
     .ov-idx {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(1.1rem, 1.35vw, 1.5rem);
+      font-size: clamp(1.05rem, 1.3vw, 1.45rem);
       font-weight: 800;
       color: #c25132;
-      min-width: 34px;
+      min-width: 32px;
     }
     .ov-name {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(1.45rem, 2vw, 2.2rem);
+      font-size: clamp(1.35rem, 1.9vw, 2.1rem);
       font-weight: 700;
       color: #1c1917;
     }
     .ov-vibe {
-      font-size: clamp(0.92rem, 1.08vw, 1.2rem);
+      font-size: clamp(0.88rem, 1.05vw, 1.15rem);
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
@@ -314,57 +319,65 @@
     }
 
     /* =====================================================================
-       MEMBER CHAPTERS: FULL-BLEED 50/50 DOCUMENTARY SPLIT & EDITORIAL FLOW
-       (Zero Neo-Brutalist Box Grids, Zero Hard Offset Shadows!)
+       SHARED MEMBER STAGE STRUCTURE (50/50 Split + Themed Story Card)
        ===================================================================== */
     .split-full {
       position: relative;
       z-index: 5;
       width: 100%;
+      max-width: 1680px;
       height: 100%;
+      padding: clamp(22px, 3vh, 42px) clamp(46px, 4.8vw, 84px);
       display: grid;
-      grid-template-columns: 45% 55%;
+      grid-template-columns: 43% 57%;
+      gap: clamp(24px, 3.2vw, 54px);
+      align-items: center;
     }
     .split-full.rev {
-      grid-template-columns: 55% 45%;
+      grid-template-columns: 57% 43%;
     }
     .split-full.rev .media-pane { order: 2; }
     .split-full.rev .story-pane { order: 1; }
 
-    /* Huge edge-to-edge or sculpted photo pane */
     .media-pane {
       position: relative;
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(28px, 3.6vw, 56px);
-    }
-    .media-pane.bleed {
-      padding: 0;
     }
 
-    .photo-canvas {
+    .photo-wrap {
       position: relative;
       width: 100%;
       height: 100%;
       max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
       overflow: hidden;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .media-pane.bleed .photo-canvas { max-height: 100vh; }
-    .photo-canvas:hover { transform: scale(1.015); }
+    .photo-canvas:hover { transform: scale(1.018); }
     .photo-canvas.is-dragover { outline: 4px dashed currentColor; outline-offset: -12px; }
 
     .photo-canvas img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 28%;
+      object-position: center 26%;
       display: none;
     }
     .photo-canvas.has-photo img { display: block; }
@@ -375,65 +388,75 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       text-align: center;
-      padding: 28px;
-      opacity: 0.68;
+      padding: 24px;
+      opacity: 0.72;
     }
     .photo-empty-monogram {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.6rem, 6vw, 6.2rem);
+      font-size: clamp(3.4rem, 5.5vw, 5.6rem);
       font-weight: 800;
       line-height: 1;
-      letter-spacing: -0.04em;
     }
-    .photo-empty span { font-size: clamp(1rem, 1.15vw, 1.28rem); font-weight: 600; }
     .photo-empty code {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: clamp(0.85rem, 0.95vw, 1.05rem);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(128, 128, 128, 0.16);
+      background: rgba(128, 128, 128, 0.22);
     }
 
-    /* Sculpted photo shapes per vibe */
-    .shape-arch { border-radius: 320px 320px 24px 24px; }
+    /* Sculpted photo shapes */
+    .shape-arch { border-radius: 320px 320px 26px 26px; max-width: 500px; }
     .shape-pill { border-radius: 999px; max-width: 440px; }
-    .shape-soft { border-radius: 36px; }
-    .shape-slant-r { clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
-    .shape-slant-l { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
-    .shape-circle { aspect-ratio: 1/1; height: auto; max-width: 520px; border-radius: 50%; }
+    .shape-soft { border-radius: 34px; max-width: 540px; }
+    .shape-sharp { border-radius: 6px; }
+    .shape-chamfer { clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px); }
+    .shape-slant { clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+    .shape-circle { aspect-ratio: 1/1; height: auto; max-width: min(470px, 74vh); border-radius: 50%; }
 
-    /* Story pane — pure open editorial typography (TV-scale!) */
+    /* Story Pane & Theme Card */
     .story-pane {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .story-card {
+      position: relative;
+      width: 100%;
+      padding: clamp(26px, 3.6vh, 46px) clamp(28px, 3.4vw, 50px);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: clamp(36px, 4.5vh, 64px) clamp(44px, 5.5vw, 96px);
-      gap: clamp(18px, 2.4vh, 30px);
+      gap: clamp(14px, 2vh, 24px);
     }
 
     .s-meta {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: clamp(1rem, 1.15vw, 1.3rem);
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: clamp(0.92rem, 1.08vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+    }
+    .s-vibe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
     }
 
     .s-name {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.2rem, 5.4vw, 5.6rem);
+      font-size: clamp(2.6rem, 4.6vw, 4.8rem);
       font-weight: 800;
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-    }
-    .s-name.serif {
-      font-family: 'Lora', serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
     }
 
     .s-tags {
@@ -442,201 +465,816 @@
       gap: 10px;
     }
     .s-tag {
-      font-size: clamp(1.02rem, 1.2vw, 1.32rem);
+      font-size: clamp(0.95rem, 1.12vw, 1.24rem);
       font-weight: 700;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
     }
 
-    /* Hairline editorial 2-column traits (NO boxes!) */
     .s-traits {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(24px, 3vw, 48px);
-      padding: clamp(18px, 2.2vh, 28px) 0;
+      gap: clamp(18px, 2.4vw, 36px);
+      padding: clamp(14px, 1.9vh, 22px) 0;
       border-top: 1.5px solid currentColor;
       border-bottom: 1.5px solid currentColor;
     }
     .s-label {
-      font-size: clamp(0.88rem, 1vw, 1.1rem);
+      font-size: clamp(0.82rem, 0.95vw, 1.04rem);
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      opacity: 0.72;
-      margin-bottom: 8px;
+      opacity: 0.78;
+      margin-bottom: 6px;
     }
     .s-body {
-      font-size: clamp(1.2rem, 1.48vw, 1.66rem);
+      font-size: clamp(1.06rem, 1.32vw, 1.48rem);
       line-height: 1.44;
       font-weight: 500;
     }
 
-    /* Big editorial dream statement */
     .s-goals {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+    }
+    .s-short {
+      font-size: clamp(1.04rem, 1.28vw, 1.42rem);
+      font-weight: 600;
+      opacity: 0.9;
     }
     .s-dream {
       font-family: 'Lora', serif;
       font-style: italic;
-      font-size: clamp(1.55rem, 2.2vw, 2.55rem);
+      font-size: clamp(1.38rem, 1.95vw, 2.25rem);
       line-height: 1.24;
       font-weight: 700;
     }
-    .s-short {
-      font-size: clamp(1.12rem, 1.38vw, 1.54rem);
-      font-weight: 600;
-      opacity: 0.86;
-    }
 
     /* =====================================================================
-       10 DISTINCT COLOR WORLDS (Living Morphing Aurora + Clean Contrast)
+       01. QUỐC KHÁNH — ANIME (Shonen Manga + Sunset Anime Sky + Speedlines)
        ===================================================================== */
-    /* 1. Khánh — Anime Crimson & Ink */
-    .w-anime { background: #fff9f2; color: #191514; }
-    .w-anime .s-meta, .w-anime .s-dream { color: #c82e24; }
-    .w-anime .s-tag { background: rgba(200, 46, 36, 0.11); color: #9c1f17; }
-    .w-anime .s-traits { border-color: rgba(25, 21, 20, 0.22); }
-    .w-anime .photo-canvas { background: #f3e4d2; }
+    .w-anime {
+      background: linear-gradient(175deg, #1b1840 0%, #5a2356 32%, #d94645 68%, #ff9f43 100%);
+      color: #14121b;
+    }
+    .w-anime .anime-sky-rays {
+      position: absolute;
+      left: 50%; top: 45%;
+      width: 150vmax; height: 150vmax;
+      margin-left: -75vmax; margin-top: -75vmax;
+      opacity: 0.22;
+      animation: spinSlow 85s linear infinite;
+    }
+    .w-anime .anime-city {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      width: 100%; height: 34vh;
+      opacity: 0.9;
+    }
+    .w-anime .anime-halftone {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.6px, transparent 1.6px);
+      background-size: 12px 12px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, transparent 65%);
+    }
+    .w-anime .anime-sfx {
+      position: absolute;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      -webkit-text-stroke: 3px #14121b;
+      text-shadow: 6px 6px 0 #e63946;
+      opacity: 0.92;
+      user-select: none;
+    }
+    .w-anime .photo-canvas {
+      background: #14121b;
+      border: 5px solid #14121b;
+      box-shadow: 14px 14px 0 #ffbe0b, 24px 24px 0 #14121b;
+    }
+    .w-anime .anime-ep-badge {
+      position: absolute;
+      top: 14px; left: 14px; z-index: 6;
+      background: #e63946;
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border: 3px solid #14121b;
+      box-shadow: 4px 4px 0 #14121b;
+      transform: skewX(-10deg);
+    }
+    .w-anime .story-card {
+      background: rgba(255, 252, 245, 0.95);
+      border: 5px solid #14121b;
+      box-shadow: 14px 14px 0 #14121b, 22px 22px 0 rgba(255, 190, 11, 0.85);
+      border-radius: 4px;
+    }
+    .w-anime .s-meta { color: #d62828; font-family: 'Oswald', sans-serif; letter-spacing: 0.12em; }
+    .w-anime .s-vibe-badge { background: #e63946; color: #fff; border-radius: 4px; transform: skewX(-10deg); }
+    .w-anime .s-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      text-transform: uppercase;
+      color: #14121b;
+      text-shadow: 3px 3px 0 #ffbe0b;
+    }
+    .w-anime .s-tag {
+      background: #14121b;
+      color: #fff;
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 #e63946;
+    }
+    .w-anime .s-traits { border-color: #14121b; }
+    .w-anime .s-dream { color: #d62828; }
 
-    /* 2. Khánh Linh — Thiên nhiên Forest Mist */
-    .w-nature { background: #eff5ec; color: #1a2e20; }
-    .w-nature .s-meta, .w-nature .s-dream { color: #265936; }
-    .w-nature .s-tag { background: rgba(38, 89, 54, 0.12); color: #1a3f26; }
-    .w-nature .s-traits { border-color: rgba(26, 46, 32, 0.2); }
-    .w-nature .photo-canvas { background: #dce9d6; box-shadow: 0 30px 64px rgba(26, 46, 32, 0.15); }
+    /* =====================================================================
+       02. KHÁNH LINH — THIÊN NHIÊN (Lush Sunlit Forest, Trees, Hills & Butterflies)
+       ===================================================================== */
+    .w-nature {
+      background: linear-gradient(180deg, #b8e3f5 0%, #ddf4e4 42%, #9ad19c 78%, #3c7a4e 100%);
+      color: #143320;
+    }
+    .w-nature .nature-sun {
+      position: absolute;
+      top: -6vh; left: 8vw;
+      width: 34vw; height: 34vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 253, 224, 0.96) 0%, rgba(255, 244, 179, 0.5) 38%, transparent 72%);
+      animation: pulseSoft 7s ease-in-out infinite;
+    }
+    .w-nature .nature-rays {
+      position: absolute;
+      top: -18vh; left: -8vw;
+      width: 90vw; height: 120vh;
+      background: repeating-linear-gradient(122deg, rgba(255, 253, 228, 0.36) 0px, rgba(255, 253, 228, 0.36) 40px, transparent 40px, transparent 106px);
+      filter: blur(14px);
+    }
+    .w-nature .nature-scenery {
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      width: 100%; height: 52vh;
+    }
+    .w-nature .nature-vine {
+      position: absolute;
+      top: -10px;
+      width: clamp(240px, 28vw, 440px);
+      animation: leafSway 6.5s ease-in-out infinite;
+    }
+    .w-nature .nature-vine.v-l { left: -12px; transform-origin: top left; }
+    .w-nature .nature-vine.v-r { right: -12px; transform-origin: top right; animation-delay: -3s; }
+    .w-nature .butterfly {
+      position: absolute;
+      width: var(--sz, 36px);
+      animation: flutter var(--sp, 9s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+      filter: drop-shadow(0 6px 8px rgba(20, 51, 32, 0.2));
+    }
+    .w-nature .pollen {
+      position: absolute; bottom: -18px;
+      width: var(--sz, 7px); height: var(--sz, 7px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffde0 0%, #c8f59d 70%, transparent 100%);
+      animation: sparkRise var(--sp, 12s) linear infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-nature .photo-canvas {
+      background: #cfe5c8;
+      border: 6px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 28px 60px rgba(20, 56, 32, 0.34), 0 0 0 12px rgba(74, 150, 92, 0.26);
+    }
+    .w-nature .story-card {
+      background: rgba(252, 255, 249, 0.88);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(45, 118, 69, 0.38);
+      border-radius: 30px;
+      box-shadow: 0 26px 56px rgba(18, 54, 30, 0.22);
+    }
+    .w-nature .s-meta { color: #1b6636; }
+    .w-nature .s-vibe-badge { background: #1f7a41; color: #fff; }
+    .w-nature .s-name { font-family: 'Lora', serif; color: #123821; }
+    .w-nature .s-tag { background: #dcf5e3; color: #14532d; border: 1.5px solid #86d4a0; }
+    .w-nature .s-traits { border-color: rgba(27, 102, 54, 0.28); }
+    .w-nature .s-dream { color: #176634; }
 
-    /* 3. Hương Giang — Công chúa Rose Silk */
-    .w-princess { background: #fff4f6; color: #421d29; }
-    .w-princess .s-meta, .w-princess .s-dream { color: #b54563; }
-    .w-princess .s-tag { background: rgba(181, 69, 99, 0.12); color: #7a263d; }
-    .w-princess .s-traits { border-color: rgba(181, 69, 99, 0.24); }
-    .w-princess .photo-canvas { background: #f9dfe6; box-shadow: 0 30px 64px rgba(130, 42, 68, 0.14); }
+    /* =====================================================================
+       03. HƯƠNG GIANG — CÔNG CHÚA (Fairytale Castle, Tiara, Rose Gold & Sparkles)
+       ===================================================================== */
+    .w-princess {
+      background: linear-gradient(160deg, #4b1d52 0%, #8f3a7b 28%, #e57fa8 62%, #ffd4e5 100%);
+      color: #4a1530;
+    }
+    .w-princess .pr-moon {
+      position: absolute;
+      top: 7vh; right: 12vw;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      box-shadow: -24px 12px 0 0 #fff4c8;
+      filter: drop-shadow(0 0 24px rgba(255, 244, 200, 0.85));
+    }
+    .w-princess .pr-castle {
+      position: absolute;
+      right: 1vw; bottom: -6px;
+      width: clamp(340px, 44vw, 680px);
+      opacity: 0.72;
+      filter: drop-shadow(0 0 26px rgba(255, 214, 232, 0.5));
+    }
+    .w-princess .pr-gold-frame {
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(255, 224, 150, 0.65);
+      border-radius: 26px;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.16);
+    }
+    .w-princess .pr-star {
+      position: absolute;
+      color: #fff2b2;
+      font-size: var(--sz, 22px);
+      text-shadow: 0 0 12px #ffd166, 0 0 24px #ff9ebb;
+      animation: twinkle var(--sp, 3.2s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-princess .pr-petal {
+      position: absolute; top: -36px;
+      width: var(--sz, 16px); height: calc(var(--sz, 16px) * 0.72);
+      border-radius: 75% 25% 70% 30% / 65% 35% 65% 35%;
+      background: linear-gradient(135deg, #ff85b3, #ffe0ec);
+      box-shadow: 0 2px 8px rgba(180, 40, 96, 0.25);
+      animation: petalFall var(--sp, 12s) linear infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-princess .photo-canvas {
+      background: #fbd9e8;
+      border: 5px solid #f7d288;
+      box-shadow: 0 24px 64px rgba(75, 20, 65, 0.42), 0 0 0 10px rgba(255, 240, 247, 0.55), 0 0 36px rgba(255, 215, 130, 0.55);
+    }
+    .w-princess .story-card {
+      background: rgba(255, 248, 252, 0.9);
+      backdrop-filter: blur(14px);
+      border: 2.5px solid #e6b86a;
+      border-radius: 32px;
+      box-shadow: 0 26px 64px rgba(75, 20, 65, 0.34), inset 0 0 0 6px rgba(255, 214, 232, 0.45);
+    }
+    .w-princess .pr-tiara-icon {
+      width: 56px;
+      height: 36px;
+      margin-bottom: -6px;
+    }
+    .w-princess .s-meta { color: #b53067; }
+    .w-princess .s-vibe-badge {
+      background: linear-gradient(135deg, #d94c84, #f093b8);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(217, 76, 132, 0.35);
+    }
+    .w-princess .s-name {
+      font-family: 'Playfair Display', serif;
+      color: #6b1540;
+      font-style: italic;
+    }
+    .w-princess .s-tag { background: #ffe4f0; color: #9c1f54; border: 1.5px solid #f2a7c7; }
+    .w-princess .s-traits { border-color: rgba(214, 152, 82, 0.45); }
+    .w-princess .s-dream { color: #b53067; }
 
-    /* 4. Hữu Long — Nhẹ nhàng Morning Cloud */
-    .w-soft { background: #f2f7fc; color: #182b3d; }
-    .w-soft .s-meta, .w-soft .s-dream { color: #2b608f; }
-    .w-soft .s-tag { background: rgba(43, 96, 143, 0.11); color: #1d4569; }
-    .w-soft .s-traits { border-color: rgba(24, 43, 61, 0.18); }
-    .w-soft .photo-canvas { background: #ddeaf5; box-shadow: 0 28px 60px rgba(24, 43, 61, 0.12); }
+    /* =====================================================================
+       04. HỮU LONG — NHẸ NHÀNG (Dreamy Ghibli Sky, Fluffy Clouds & Sunlit Serenity)
+       ===================================================================== */
+    .w-soft {
+      background: linear-gradient(180deg, #74b9f0 0%, #b5ddfa 42%, #e6f2fc 72%, #fff5eb 100%);
+      color: #16324f;
+    }
+    .w-soft .soft-sun {
+      position: absolute;
+      top: 5vh; left: 10vw;
+      width: 24vw; height: 24vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, rgba(255, 248, 220, 0.78) 38%, transparent 72%);
+      animation: pulseSoft 9s ease-in-out infinite;
+    }
+    .w-soft .soft-cloud {
+      position: absolute;
+      filter: drop-shadow(0 20px 30px rgba(72, 132, 186, 0.18));
+    }
+    .w-soft .soft-cloud.c1 { top: 4vh; left: -3vw; width: 42vw; animation: driftCloud 26s ease-in-out infinite; }
+    .w-soft .soft-cloud.c2 { bottom: -5vh; right: -4vw; width: 54vw; animation: driftCloudRev 30s ease-in-out infinite; }
+    .w-soft .soft-cloud.c3 { bottom: 2vh; left: -6vw; width: 46vw; opacity: 0.9; animation: driftCloud 34s ease-in-out infinite; }
+    .w-soft .soft-cloud.c4 { top: 18vh; right: 12vw; width: 28vw; opacity: 0.78; animation: driftCloudRev 24s ease-in-out infinite; }
+    .w-soft .dandelion {
+      position: absolute; bottom: -20px;
+      width: var(--sz, 10px); height: var(--sz, 10px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.4) 60%, transparent 100%);
+      animation: sparkRise var(--sp, 16s) linear infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-soft .photo-canvas {
+      background: #dbeeff;
+      border: 6px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 28px 64px rgba(34, 92, 146, 0.22);
+    }
+    .w-soft .story-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 34px;
+      box-shadow: 0 24px 60px rgba(34, 92, 146, 0.16);
+    }
+    .w-soft .s-meta { color: #2568a6; }
+    .w-soft .s-vibe-badge { background: #e0f1ff; color: #1b568c; border: 1px solid #a8d5fa; }
+    .w-soft .s-name { font-family: 'Lora', serif; color: #13314f; font-weight: 700; }
+    .w-soft .s-tag { background: rgba(224, 241, 255, 0.9); color: #1b568c; }
+    .w-soft .s-traits { border-color: rgba(37, 104, 166, 0.22); }
+    .w-soft .s-dream { color: #1e5f9c; }
 
-    /* 5. Thành Đạt — Ngầu lòi Berlin Velvet Charcoal 🇩🇪 */
-    .w-cool { background: #141312; color: #f6f1e9; }
-    .w-cool .s-meta, .w-cool .s-dream { color: #f2b82e; }
-    .w-cool .s-tag { background: rgba(242, 184, 46, 0.16); color: #fbd878; }
-    .w-cool .s-traits { border-color: rgba(246, 241, 233, 0.22); }
-    .w-cool .photo-canvas { background: #23211e; }
+    /* =====================================================================
+       05. THÀNH ĐẠT — NGẦU LÒI (Cyberpunk Street Neon, Lightning & Berlin Vibe 🇩🇪)
+       ===================================================================== */
+    .w-cool {
+      background: radial-gradient(circle at 75% 22%, #380d14 0%, #100d17 50%, #050508 100%);
+      color: #f8f5ef;
+    }
+    .w-cool .cool-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 42, 74, 0.26) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(255, 196, 0, 0.22) 1.5px, transparent 1.5px);
+      background-size: 52px 52px;
+      transform: perspective(520px) rotateX(60deg) translateY(22vh) scale(1.8);
+      transform-origin: center bottom;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 72%);
+    }
+    .w-cool .cool-slash-glow {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+    }
+    .w-cool .cool-sheen {
+      position: absolute;
+      inset: 0; width: 32%;
+      background: linear-gradient(90deg, transparent, rgba(255, 200, 0, 0.14), transparent);
+      animation: sheenMove 5.5s ease-in-out infinite;
+    }
+    .w-cool .cool-de-strip {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #111 0%, #111 33.3%, #e50914 33.3%, #e50914 66.6%, #ffce00 66.6%, #ffce00 100%);
+      box-shadow: -4px 0 22px rgba(255, 206, 0, 0.45);
+    }
+    .w-cool .photo-canvas {
+      background: #141219;
+      border: 3px solid #ffbe0b;
+      box-shadow: 0 0 38px rgba(255, 42, 74, 0.45), -10px 10px 0 #e50914;
+    }
+    .w-cool .story-card {
+      background: rgba(13, 12, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 190, 11, 0.65);
+      clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+      box-shadow: 0 0 48px rgba(229, 9, 20, 0.28), inset 0 0 24px rgba(255, 190, 11, 0.08);
+    }
+    .w-cool .s-meta { color: #ffbe0b; font-family: 'Chakra Petch', sans-serif; }
+    .w-cool .s-vibe-badge {
+      background: linear-gradient(90deg, #e50914, #ffbe0b);
+      color: #09090d;
+      border-radius: 4px;
+    }
+    .w-cool .s-name {
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 3px 0 0 #e50914, -2px 0 0 #ffbe0b;
+    }
+    .w-cool .s-tag {
+      background: rgba(255, 190, 11, 0.14);
+      color: #ffdc69;
+      border: 1.5px solid rgba(255, 190, 11, 0.55);
+      border-radius: 4px;
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .w-cool .s-traits { border-color: rgba(255, 190, 11, 0.38); }
+    .w-cool .s-dream { color: #ffce00; }
 
-    /* 6. Hoàng Sâm — Cơ bản Pure Gallery White */
-    .w-basic { background: #fafafa; color: #121212; }
-    .w-basic .s-meta, .w-basic .s-dream { color: #d63526; }
-    .w-basic .s-tag { background: #121212; color: #fafafa; }
-    .w-basic .s-traits { border-color: rgba(18, 18, 18, 0.22); }
-    .w-basic .photo-canvas { background: #ebebeb; }
+    /* =====================================================================
+       06. HOÀNG SÂM — CƠ BẢN (Iconic Clean Swiss/Minimalist Black & White)
+       ===================================================================== */
+    .w-basic {
+      background: #f5f5f3;
+      color: #111111;
+    }
+    .w-basic .basic-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .w-basic .basic-header-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 10px;
+      background: #111111;
+    }
+    .w-basic .basic-corner-tag {
+      position: absolute;
+      top: 26px; left: 56px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(17, 17, 17, 0.52);
+    }
+    .w-basic .photo-canvas {
+      background: #111111;
+      border: 3px solid #111111;
+      box-shadow: 12px 12px 0 rgba(17, 17, 17, 0.14);
+    }
+    .w-basic .story-card {
+      background: #ffffff;
+      border: 2.5px solid #111111;
+      border-radius: 0;
+      box-shadow: 12px 12px 0 #111111;
+    }
+    .w-basic .s-meta { color: #111111; font-family: 'JetBrains Mono', monospace; }
+    .w-basic .s-vibe-badge { background: #111111; color: #ffffff; border-radius: 2px; }
+    .w-basic .s-name { font-family: 'Be Vietnam Pro', sans-serif; color: #111111; letter-spacing: -0.04em; }
+    .w-basic .s-tag { background: #f0f0ee; color: #111111; border: 1.5px solid #111111; border-radius: 2px; }
+    .w-basic .s-traits { border-color: #111111; }
+    .w-basic .s-dream { color: #d62828; font-style: normal; font-family: 'Be Vietnam Pro', sans-serif; }
 
-    /* 7. Đại Thành — Strongmen Warm Forge Espresso */
-    .w-strong { background: #1c1916; color: #f7efe5; }
-    .w-strong .s-meta, .w-strong .s-dream { color: #ee7a36; }
-    .w-strong .s-tag { background: rgba(238, 122, 54, 0.18); color: #ffc299; }
-    .w-strong .s-traits { border-color: rgba(247, 239, 229, 0.22); }
-    .w-strong .photo-canvas { background: #2b2621; }
+    /* =====================================================================
+       07. ĐẠI THÀNH — STRONGMEN (Iron Gym, Heavy Barbell, Forge Fire & Embers)
+       ===================================================================== */
+    .w-strong {
+      background: radial-gradient(circle at 50% 105%, #9c2f05 0%, #3d1407 36%, #140e0c 72%, #0a0807 100%);
+      color: #fff3e6;
+    }
+    .w-strong .strong-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 115, 29, 0.08) 0, rgba(255, 115, 29, 0.08) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(255, 115, 29, 0.08) 0, rgba(255, 115, 29, 0.08) 2px, transparent 2px, transparent 18px);
+    }
+    .w-strong .strong-hazard {
+      position: absolute;
+      left: 0; right: 0; height: 18px;
+      background: repeating-linear-gradient(-45deg, #ff6b00 0px, #ff6b00 22px, #140e0c 22px, #140e0c 44px);
+      opacity: 0.9;
+    }
+    .w-strong .strong-hazard.top { top: 0; }
+    .w-strong .strong-hazard.bot { bottom: 0; }
+    .w-strong .strong-barbell {
+      position: absolute;
+      right: -4vw; top: 50%;
+      transform: translateY(-50%) rotate(-14deg);
+      width: clamp(460px, 60vw, 900px);
+      opacity: 0.24;
+      filter: drop-shadow(0 0 28px rgba(255, 107, 0, 0.6));
+    }
+    .w-strong .ember {
+      position: absolute; bottom: -16px;
+      width: var(--sz, 6px); height: var(--sz, 6px);
+      border-radius: 50%;
+      background: #ffbe0b;
+      box-shadow: 0 0 14px 4px rgba(255, 85, 0, 0.95);
+      animation: sparkRise var(--sp, 6.5s) linear infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-strong .photo-canvas {
+      background: #120d0b;
+      border: 4px solid #ff6b00;
+      box-shadow: 0 0 42px rgba(255, 94, 0, 0.45), inset 0 0 30px rgba(255, 107, 0, 0.25);
+    }
+    .w-strong .story-card {
+      background: rgba(18, 13, 11, 0.88);
+      backdrop-filter: blur(10px);
+      border: 3px solid #ff6b00;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(255, 107, 0, 0.25);
+      border-radius: 6px;
+    }
+    .w-strong .strong-bolt {
+      position: absolute;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffbe8f, #8f3b00);
+      border: 1px solid #1a0d05;
+    }
+    .w-strong .s-meta { color: #ff8c29; font-family: 'Oswald', sans-serif; letter-spacing: 0.14em; }
+    .w-strong .s-vibe-badge { background: #ff6b00; color: #120d0b; border-radius: 4px; }
+    .w-strong .s-name {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #ffb76b 55%, #ff6b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .w-strong .s-tag {
+      background: rgba(255, 107, 0, 0.2);
+      color: #ffd1a6;
+      border: 1.5px solid #ff6b00;
+      border-radius: 4px;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .w-strong .s-traits { border-color: rgba(255, 107, 0, 0.48); }
+    .w-strong .s-dream { color: #ff9f43; }
 
-    /* 8. Anh Khoa — Mạnh mẽ Deep Pine Tactical */
-    .w-power { background: #15211a; color: #f1ecdf; }
-    .w-power .s-meta, .w-power .s-dream { color: #d4be7b; }
-    .w-power .s-tag { background: rgba(212, 190, 123, 0.16); color: #efe0aa; }
-    .w-power .s-traits { border-color: rgba(212, 190, 123, 0.28); }
-    .w-power .photo-canvas { background: #213228; }
+    /* =====================================================================
+       08. ANH KHOA — MẠNH MẼ (Military Tactical Command, Camo, Radar & HUD)
+       ===================================================================== */
+    .w-power {
+      background: radial-gradient(circle at 25% 28%, #213d28 0%, #102016 55%, #07100a 100%);
+      color: #eef2e3;
+    }
+    .w-power .power-camo {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0.45;
+    }
+    .w-power .power-topo {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0.42;
+    }
+    .w-power .power-radar {
+      position: absolute;
+      left: -6vw; bottom: -12vh;
+      width: 48vw; height: 48vw;
+      border-radius: 50%;
+      border: 2px solid rgba(74, 222, 128, 0.45);
+      background:
+        repeating-radial-gradient(circle, transparent 0, transparent 58px, rgba(74, 222, 128, 0.22) 60px),
+        linear-gradient(rgba(74, 222, 128, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 222, 128, 0.2) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 50%, 50% 100%;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(74, 222, 128, 0.16);
+    }
+    .w-power .power-sweep {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 0deg, rgba(74, 222, 128, 0.58) 0deg, rgba(74, 222, 128, 0.12) 48deg, transparent 84deg);
+      animation: spinSlow 5.5s linear infinite;
+    }
+    .w-power .radar-blip {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 12px #4ade80;
+      animation: blipPing 2.8s ease-in-out infinite;
+    }
+    .w-power .hud-tag {
+      position: absolute;
+      top: 22px; left: 56px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: #4ade80;
+      letter-spacing: 0.14em;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+    }
+    .w-power .photo-canvas {
+      background: #0b160f;
+      border: 3px solid #d4b968;
+      box-shadow: 0 0 36px rgba(74, 222, 128, 0.25), 0 24px 54px rgba(0, 0, 0, 0.55);
+    }
+    .w-power .story-card {
+      background: rgba(11, 22, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid #d4b968;
+      clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(74, 222, 128, 0.08);
+    }
+    .w-power .s-meta { color: #e5cb7c; font-family: 'Chakra Petch', sans-serif; }
+    .w-power .s-vibe-badge { background: #d4b968; color: #0c1a11; border-radius: 3px; }
+    .w-power .s-name {
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      color: #f4f7ec;
+      text-shadow: 0 0 18px rgba(212, 185, 104, 0.35);
+    }
+    .w-power .s-tag {
+      background: rgba(74, 222, 128, 0.14);
+      color: #a7f3c0;
+      border: 1.5px solid rgba(74, 222, 128, 0.48);
+      border-radius: 4px;
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .w-power .s-traits { border-color: rgba(212, 185, 104, 0.42); }
+    .w-power .s-dream { color: #ebd07c; }
 
-    /* 9. Văn Hiếu — Làm chủ tịch Midnight Champagne */
-    .w-ceo { background: #111621; color: #f7f1e5; }
-    .w-ceo .s-meta, .w-ceo .s-dream { color: #dfbe72; }
-    .w-ceo .s-tag { background: rgba(223, 190, 114, 0.15); color: #f0d797; }
-    .w-ceo .s-traits { border-color: rgba(223, 190, 114, 0.28); }
-    .w-ceo .photo-canvas { background: #1c2434; }
+    /* =====================================================================
+       09. VĂN HIẾU — LÀM CHỦ TỊCH (Luxury Billionaire Penthouse, Gold Art Deco)
+       ===================================================================== */
+    .w-ceo {
+      background: radial-gradient(circle at 72% 16%, #1f2c4a 0%, #0d1322 50%, #05070e 100%);
+      color: #faf3e3;
+    }
+    .w-ceo .ceo-artdeco {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0.46;
+    }
+    .w-ceo .ceo-skyline {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      width: 100%; height: 38vh;
+    }
+    .w-ceo .ceo-sheen {
+      position: absolute;
+      inset: 0; width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(245, 208, 122, 0.16), transparent);
+      animation: sheenMove 7.5s ease-in-out infinite;
+    }
+    .w-ceo .ceo-bokeh {
+      position: absolute;
+      bottom: var(--by, 8vh);
+      width: var(--sz, 22px); height: var(--sz, 22px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 228, 148, 0.95) 0%, rgba(218, 173, 82, 0.35) 55%, transparent 72%);
+      filter: blur(2px);
+      animation: twinkle var(--sp, 4s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-ceo .photo-canvas {
+      background: #101726;
+      border: 4px solid #e5be67;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 36px rgba(229, 190, 103, 0.34);
+    }
+    .w-ceo .story-card {
+      background: linear-gradient(145deg, rgba(13, 19, 34, 0.92), rgba(7, 10, 19, 0.94));
+      backdrop-filter: blur(14px);
+      border: 2px solid #e5be67;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(229, 190, 103, 0.14);
+      border-radius: 8px;
+    }
+    .w-ceo .ceo-seal {
+      position: absolute;
+      top: 20px; right: 24px;
+      padding: 6px 14px;
+      border: 1.5px solid #e5be67;
+      color: #f5d88e;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: rgba(229, 190, 103, 0.12);
+    }
+    .w-ceo .s-meta { color: #f2cf7e; }
+    .w-ceo .s-vibe-badge {
+      background: linear-gradient(135deg, #c99738, #f7dd94, #c99738);
+      color: #0b101c;
+      border-radius: 4px;
+    }
+    .w-ceo .s-name {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #fff5d6 0%, #f0c96e 48%, #c99432 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .w-ceo .s-tag {
+      background: rgba(229, 190, 103, 0.14);
+      color: #f7df9e;
+      border: 1px solid rgba(229, 190, 103, 0.5);
+    }
+    .w-ceo .s-traits { border-color: rgba(229, 190, 103, 0.42); }
+    .w-ceo .s-dream { color: #f2cf7e; }
 
-    /* 10. Minh Quân — Thần Wibu Washi Crimson */
-    .w-wibu { background: #f8f2e7; color: #192440; }
-    .w-wibu .s-meta, .w-wibu .s-dream { color: #c83732; }
-    .w-wibu .s-tag { background: rgba(25, 36, 64, 0.1); color: #192440; }
-    .w-wibu .s-traits { border-color: rgba(25, 36, 64, 0.22); }
-    .w-wibu .photo-canvas { background: #efe4d2; box-shadow: 0 28px 60px rgba(200, 55, 50, 0.18); }
+    /* =====================================================================
+       10. MINH QUÂN — THẦN WIBU (Mt. Fuji, Torii, Great Wave, Magic Circle & Sakura)
+       ===================================================================== */
+    .w-wibu {
+      background: linear-gradient(175deg, #ffd4b8 0%, #fcebd7 38%, #f5dbc2 74%, #253b63 100%);
+      color: #16223d;
+    }
+    .w-wibu .wibu-sun {
+      position: absolute;
+      left: 10vw; top: 5vh;
+      width: clamp(260px, 32vw, 460px);
+      height: clamp(260px, 32vw, 460px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #e63946 0%, #d62828 66%, transparent 70%);
+      box-shadow: 0 0 80px rgba(214, 40, 40, 0.45);
+      opacity: 0.85;
+    }
+    .w-wibu .wibu-fuji-torii {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      width: 100%; height: 54vh;
+    }
+    .w-wibu .wibu-banner {
+      position: absolute;
+      top: 4vh; left: 4vw;
+      padding: 12px 10px;
+      background: #c92a2a;
+      color: #fff6e8;
+      border: 3px solid #16223d;
+      box-shadow: 5px 5px 0 #16223d;
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: clamp(1.2rem, 1.7vw, 1.9rem);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.22em;
+    }
+    .w-wibu .sakura-petal {
+      position: absolute; top: -40px;
+      width: var(--sz, 16px); height: calc(var(--sz, 16px) * 0.72);
+      border-radius: 80% 20% 75% 25% / 70% 30% 70% 30%;
+      background: linear-gradient(135deg, #ff759f, #ffd6e6);
+      box-shadow: 0 2px 6px rgba(180, 30, 60, 0.22);
+      animation: petalFall var(--sp, 11s) linear infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .w-wibu .magic-circle {
+      position: absolute;
+      width: min(560px, 84vh);
+      height: min(560px, 84vh);
+      z-index: 1;
+      opacity: 0.82;
+      animation: spinSlow 24s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(214, 40, 40, 0.55));
+    }
+    .w-wibu .photo-canvas {
+      background: #141414;
+      border: 5px solid #d62828;
+      box-shadow: 0 0 0 6px #fff8ec, 0 0 0 10px #16223d, 0 20px 56px rgba(22, 34, 61, 0.45);
+    }
+    .w-wibu .story-card {
+      background: rgba(255, 250, 240, 0.93);
+      backdrop-filter: blur(10px);
+      border: 4px solid #16223d;
+      box-shadow: 12px 12px 0 #d62828, 18px 18px 0 #16223d;
+      border-radius: 6px;
+    }
+    .w-wibu .s-meta { color: #c92a2a; }
+    .w-wibu .s-vibe-badge { background: #c92a2a; color: #fff6e8; border-radius: 4px; }
+    .w-wibu .s-name { font-family: 'Lora', serif; color: #16223d; }
+    .w-wibu .s-tag {
+      background: #16223d;
+      color: #fff6e8;
+      border: 2px solid #d62828;
+      border-radius: 4px;
+    }
+    .w-wibu .s-traits { border-color: rgba(22, 34, 61, 0.36); }
+    .w-wibu .s-dream { color: #c92a2a; }
 
     /* =====================================================================
        CHAPTER 12: CLOSING
        ===================================================================== */
     .ch-closing {
-      background: #181614;
+      background: radial-gradient(circle at 50% 35%, #26211c 0%, #141210 65%, #0a0908 100%);
       color: #faf6ef;
     }
     .cl-wrap {
-      position: relative;
-      z-index: 5;
-      max-width: 1180px;
-      text-align: center;
-      padding: 0 48px;
+      position: relative; z-index: 5;
+      max-width: 1180px; text-align: center; padding: 0 48px;
     }
     .cl-title {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.6rem, 7.2vw, 7.2rem);
-      font-weight: 800;
-      line-height: 0.96;
-      letter-spacing: -0.04em;
+      font-size: clamp(3.4rem, 7vw, 7rem);
+      font-weight: 800; line-height: 0.96; letter-spacing: -0.04em;
     }
-    .cl-title em {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-weight: 500;
-      color: #e87a5d;
-    }
+    .cl-title em { font-family: 'Lora', serif; font-style: italic; font-weight: 500; color: #e87a5d; }
     .cl-sub {
-      margin: 26px auto 40px;
-      font-size: clamp(1.25rem, 1.65vw, 1.85rem);
-      line-height: 1.5;
-      color: #cfc6b9;
-      max-width: 780px;
+      margin: 24px auto 38px;
+      font-size: clamp(1.2rem, 1.6vw, 1.8rem);
+      line-height: 1.5; color: #cfc6b9; max-width: 780px;
     }
     .cl-names {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 26px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(250, 246, 239, 0.2);
-      font-size: clamp(1rem, 1.15vw, 1.28rem);
-      font-weight: 600;
-      color: #e2d9cb;
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 12px 26px; padding-top: 26px;
+      border-top: 1px solid rgba(250, 246, 239, 0.22);
+      font-size: clamp(1rem, 1.15vw, 1.25rem); font-weight: 600; color: #e2d9cb;
     }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
+      position: fixed; bottom: 24px; left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1c1917;
-      color: #faf6ef;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 240ms ease;
-      z-index: 200;
+      background: #1c1917; color: #faf6ef;
+      padding: 10px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 240ms ease; z-index: 200;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 980px) {
-      .cover-stage, .ov-list, .split-full, .split-full.rev, .s-traits {
-        grid-template-columns: 1fr;
-      }
+      .cover-stage, .ov-list, .split-full, .split-full.rev, .s-traits { grid-template-columns: 1fr; }
+      .split-full { padding: 16px 20px; gap: 14px; }
       .split-full.rev .media-pane { order: 0; }
       .split-full.rev .story-pane { order: 1; }
-      .media-pane { height: 42vh; padding: 18px; }
-      .story-pane { padding: 22px 28px; gap: 14px; }
-      .cover-sculpt { display: none; }
-      .rail { display: none; }
+      .media-pane { height: 34vh; }
+      .photo-canvas { max-height: 33vh; }
+      .story-card { padding: 18px 20px; gap: 10px; }
+      .cover-sculpt, .rail, .w-wibu .magic-circle, .w-ceo .ceo-seal { display: none; }
     }
   </style>
 </head>
@@ -654,8 +1292,8 @@
     const MEMBERS = [
       {
         id: 'quoc-khanh', num: '01', name: 'Nguyễn Quốc Khánh', dob: '19/11/2011', vibe: 'Anime',
-        cls: 'w-anime', bleed: true, rev: false, shape: 'shape-slant-r', serif: false,
-        orb1: '#f05a4f', orb2: '#f5b963', tagBg: '#fee2e2', tagFg: '#991b1b',
+        cls: 'w-anime', dark: true, rev: false, shape: 'shape-slant',
+        tagBg: '#fee2e2', tagFg: '#991b1b',
         file: 'images/quoc-khanh.jpg',
         hobbies: ['Chơi game', 'Xem phim', 'Thể thao'],
         strengths: 'Hòa đồng, nhanh nhẹn, biết sửa đổi trước những sai lầm.',
@@ -665,8 +1303,8 @@
       },
       {
         id: 'khanh-linh', num: '02', name: 'Nguyễn Thị Khánh Linh', dob: '27/10/2011', vibe: 'Thiên nhiên',
-        cls: 'w-nature', bleed: false, rev: true, shape: 'shape-arch', serif: true,
-        orb1: '#72ad79', orb2: '#d9c48c', tagBg: '#dcfce7', tagFg: '#166534',
+        cls: 'w-nature', dark: false, rev: true, shape: 'shape-arch',
+        tagBg: '#dcfce7', tagFg: '#166534',
         file: 'images/khanh-linh.jpg',
         hobbies: ['Ngắm cây', 'Chơi với chó mèo', 'Xem phim'],
         strengths: 'Hòa đồng, năng động.',
@@ -676,8 +1314,8 @@
       },
       {
         id: 'huong-giang', num: '03', name: 'Trịnh Hương Giang', dob: '12/11/2011', vibe: 'Công chúa',
-        cls: 'w-princess', bleed: false, rev: false, shape: 'shape-pill', serif: true,
-        orb1: '#f29cb2', orb2: '#f0cfa0', tagBg: '#fce7f3', tagFg: '#9d174d',
+        cls: 'w-princess', dark: true, rev: false, shape: 'shape-pill',
+        tagBg: '#fce7f3', tagFg: '#9d174d',
         file: 'images/huong-giang.jpg',
         hobbies: ['Làm bánh', 'Chơi game', 'Xem phim'],
         strengths: 'Dễ gần, hướng ngoại, biết tiếp thu và cố gắng thay đổi.',
@@ -687,8 +1325,8 @@
       },
       {
         id: 'huu-long', num: '04', name: 'Nguyễn Hữu Long', dob: '07/05/2011', vibe: 'Nhẹ nhàng',
-        cls: 'w-soft', bleed: false, rev: true, shape: 'shape-soft', serif: true,
-        orb1: '#8cc2eb', orb2: '#c9dff2', tagBg: '#e0f2fe', tagFg: '#075985',
+        cls: 'w-soft', dark: false, rev: true, shape: 'shape-soft',
+        tagBg: '#e0f2fe', tagFg: '#075985',
         file: 'images/huu-long.jpg',
         hobbies: ['Thích học', 'Ăn'],
         strengths: 'Chăm chỉ, chăm ngoan, gọn gàng.',
@@ -698,8 +1336,8 @@
       },
       {
         id: 'thanh-dat', num: '05', name: 'Nguyễn Thành Đạt', dob: '11/03/2011', vibe: 'Ngầu lòi',
-        cls: 'w-cool', bleed: true, rev: false, shape: 'shape-slant-r', serif: false,
-        orb1: '#d63628', orb2: '#efb62b', tagBg: '#fef3c7', tagFg: '#92400e',
+        cls: 'w-cool', dark: true, rev: false, shape: 'shape-chamfer',
+        tagBg: '#fef3c7', tagFg: '#92400e',
         file: 'images/thanh-dat.jpg',
         hobbies: ['Chơi cầu lông', 'Lướt điện thoại'],
         strengths: 'Nhanh nhẹn, hòa đồng, thân thiện.',
@@ -709,8 +1347,8 @@
       },
       {
         id: 'hoang-sam', num: '06', name: 'Đinh Hoàng Sâm', dob: '14/03/2011', vibe: 'Cơ bản',
-        cls: 'w-basic', bleed: true, rev: true, shape: '', serif: false,
-        orb1: '#d4d4d4', orb2: '#f2b6b0', tagBg: '#e5e5e5', tagFg: '#171717',
+        cls: 'w-basic', dark: false, rev: true, shape: 'shape-sharp',
+        tagBg: '#e5e5e5', tagFg: '#171717',
         file: 'images/hoang-sam.jpg',
         hobbies: ['Đi chơi với bạn bè'],
         strengths: 'Dễ làm quen, bắt chuyện.',
@@ -720,8 +1358,8 @@
       },
       {
         id: 'dai-thanh', num: '07', name: 'Nguyễn Đại Thành', dob: '26/03/2011', vibe: 'Strongmen',
-        cls: 'w-strong', bleed: true, rev: false, shape: 'shape-slant-r', serif: false,
-        orb1: '#e06b29', orb2: '#8a3c12', tagBg: '#ffedd5', tagFg: '#9a3412',
+        cls: 'w-strong', dark: true, rev: false, shape: 'shape-chamfer',
+        tagBg: '#ffedd5', tagFg: '#9a3412',
         file: 'images/dai-thanh.jpg',
         hobbies: ['Ăn uống', 'Chơi game'],
         strengths: 'Nhanh nhẹn, hòa đồng, có trách nhiệm.',
@@ -731,8 +1369,8 @@
       },
       {
         id: 'anh-khoa', num: '08', name: 'Lê Anh Khoa', dob: '16/09/2011', vibe: 'Mạnh mẽ',
-        cls: 'w-power', bleed: false, rev: true, shape: 'shape-soft', serif: false,
-        orb1: '#4d7c58', orb2: '#b8a260', tagBg: '#ecfccb', tagFg: '#3f6212',
+        cls: 'w-power', dark: true, rev: true, shape: 'shape-chamfer',
+        tagBg: '#ecfccb', tagFg: '#3f6212',
         file: 'images/anh-khoa.jpg',
         hobbies: ['Nhảy dây', 'Chạy bộ', 'Chơi game'],
         strengths: 'Tư duy tốt ở các môn tính toán, luôn tìm tòi học hỏi từ người giỏi hơn.',
@@ -742,8 +1380,8 @@
       },
       {
         id: 'van-hieu', num: '09', name: 'Đông Văn Hiếu', dob: '04/01/2011', vibe: 'Làm chủ tịch',
-        cls: 'w-ceo', bleed: true, rev: false, shape: 'shape-slant-r', serif: true,
-        orb1: '#c9a658', orb2: '#2d4675', tagBg: '#fef9c3', tagFg: '#854d0e',
+        cls: 'w-ceo', dark: true, rev: false, shape: 'shape-sharp',
+        tagBg: '#fef9c3', tagFg: '#854d0e',
         file: 'images/van-hieu.jpg',
         hobbies: ['Chơi cầu lông', 'Chơi game', 'Đi du lịch'],
         strengths: 'Hoàn thành nhiệm vụ được giao, tập trung trong học tập, biết giúp đỡ người khác.',
@@ -753,8 +1391,8 @@
       },
       {
         id: 'minh-quan', num: '10', name: 'Nguyễn Minh Quân', dob: '24/08/2011', vibe: 'Thần Wibu',
-        cls: 'w-wibu', bleed: false, rev: true, shape: 'shape-circle', serif: true,
-        orb1: '#d94d48', orb2: '#5572ab', tagBg: '#fee2e2', tagFg: '#991b1b',
+        cls: 'w-wibu', dark: false, rev: true, shape: 'shape-circle',
+        tagBg: '#fee2e2', tagFg: '#991b1b',
         file: 'images/minh-quan.jpg',
         hobbies: ['Chơi game', 'Tính toán'],
         strengths: 'Làm việc nhóm tốt, ghi nhớ lâu.',
@@ -763,6 +1401,431 @@
         longGoal: '“Dài hạn: Chưa xác định được.”'
       }
     ];
+
+    /* 10 Full-Strength, Unmistakable Illustrated Theme Worlds */
+    function renderThemeBg(cls) {
+      if (cls === 'w-anime') {
+        let rays = '';
+        for (let a = 0; a < 360; a += 6) {
+          const w = (a % 12 === 0) ? 2.4 : 1.0;
+          const x1 = 500 + 720 * Math.cos((a - w * 0.35) * Math.PI / 180);
+          const y1 = 500 + 720 * Math.sin((a - w * 0.35) * Math.PI / 180);
+          const x2 = 500 + 720 * Math.cos((a + w * 0.35) * Math.PI / 180);
+          const y2 = 500 + 720 * Math.sin((a + w * 0.35) * Math.PI / 180);
+          rays += `<polygon points="500,500 ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="#ffffff"/>`;
+        }
+        return `
+          <div class="theme-bg">
+            <div class="anime-halftone"></div>
+            <svg class="anime-sky-rays" viewBox="0 0 1000 1000">${rays}</svg>
+            <!-- Anime Sunset Clouds & Tokyo Skyline -->
+            <svg class="anime-city" viewBox="0 0 1440 340" preserveAspectRatio="none">
+              <path d="M0,180 Q140,120 260,165 Q380,100 520,150 Q660,115 780,160 Q950,95 1120,145 Q1280,110 1440,155 L1440,340 L0,340 Z" fill="#ffbe76" opacity="0.28"/>
+              <path d="M0,340 L0,210 L45,210 L45,160 L95,160 L95,220 L130,220 L130,130 L185,130 L185,205 L230,205 L230,155 L285,155 L285,235 L330,235 L330,110 L360,110 L360,85 L370,85 L370,110 L405,110 L405,220 L460,220 L460,175 L525,175 L525,240 L570,240 L570,145 L635,145 L635,215 L695,215 L695,180 L760,180 L760,245 L820,245 L820,130 L885,130 L885,210 L930,210 L930,165 L995,165 L995,225 L1050,225 L1050,120 L1085,120 L1098,40 L1111,120 L1145,120 L1145,210 L1210,210 L1210,155 L1280,155 L1280,225 L1340,225 L1340,140 L1400,140 L1400,200 L1440,200 L1440,340 Z" fill="#18122b"/>
+              <!-- Lit anime city windows -->
+              <g fill="#ffdf78" opacity="0.72">
+                <rect x="58" y="175" width="8" height="10"/><rect x="74" y="175" width="8" height="10"/>
+                <rect x="145" y="148" width="9" height="12"/><rect x="164" y="148" width="9" height="12"/><rect x="145" y="172" width="9" height="12"/>
+                <rect x="345" y="128" width="10" height="12"/><rect x="368" y="128" width="10" height="12"/><rect x="345" y="152" width="10" height="12"/><rect x="386" y="152" width="10" height="12"/>
+                <rect x="586" y="162" width="10" height="12"/><rect x="610" y="162" width="10" height="12"/>
+                <rect x="836" y="150" width="10" height="14"/><rect x="858" y="150" width="10" height="14"/><rect x="836" y="176" width="10" height="14"/>
+                <rect x="1226" y="174" width="10" height="12"/><rect x="1250" y="174" width="10" height="12"/>
+                <rect x="1356" y="160" width="10" height="12"/><rect x="1376" y="160" width="10" height="12"/>
+              </g>
+            </svg>
+            <div class="anime-sfx" style="right:3vw;top:3vh;font-size:clamp(3.2rem,5.2vw,5.4rem);transform:rotate(-8deg);">ゴゴゴ!</div>
+            <div class="anime-sfx" style="left:2vw;bottom:3vh;font-size:clamp(2.4rem,4vw,4rem);transform:rotate(7deg);color:#ffbe0b;">ドーン!!</div>
+          </div>
+        `;
+      }
+
+      if (cls === 'w-nature') {
+        let pollens = '';
+        for (let i = 0; i < 16; i++) {
+          const left = 5 + ((i * 6.4) % 90);
+          const sz = 5 + (i % 4) * 2.4;
+          const sp = 10 + (i % 5) * 2.6;
+          const dl = -(i * 1.2);
+          const ex = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 14)) + 'px';
+          pollens += `<span class="pollen" style="left:${left}%;--sz:${sz}px;--sp:${sp}s;--dl:${dl}s;--ex:${ex};"></span>`;
+        }
+        return `
+          <div class="theme-bg">
+            <div class="nature-sun"></div>
+            <div class="nature-rays"></div>
+            <!-- Top lush botanical branches -->
+            <svg class="nature-vine v-l" viewBox="0 0 360 280" fill="none">
+              <path d="M-12,8 C72,46 155,102 260,200" stroke="#1e5631" stroke-width="6" stroke-linecap="round"/>
+              <path d="M42,36 C96,4 148,22 122,74 C86,90 50,74 42,36Z" fill="#2d8a4e"/>
+              <path d="M104,76 C64,114 78,166 130,144 C146,112 132,82 104,76Z" fill="#47a861"/>
+              <path d="M158,118 C216,84 268,108 232,160 C196,174 166,154 158,118Z" fill="#257542"/>
+              <path d="M210,164 C174,206 190,256 242,232 C256,198 238,172 210,164Z" fill="#63c27a"/>
+              <circle cx="132" cy="52" r="9" fill="#fff7b2"/><circle cx="132" cy="52" r="4" fill="#f59e0b"/>
+              <circle cx="242" cy="144" r="8" fill="#ffffff"/><circle cx="242" cy="144" r="3.5" fill="#fbbf24"/>
+            </svg>
+            <svg class="nature-vine v-r" viewBox="0 0 360 280" fill="none">
+              <path d="M372,8 C288,48 205,106 100,205" stroke="#1e5631" stroke-width="6" stroke-linecap="round"/>
+              <path d="M318,38 C264,6 212,24 238,76 C274,92 310,76 318,38Z" fill="#2d8a4e"/>
+              <path d="M254,82 C294,120 280,172 228,150 C212,118 226,88 254,82Z" fill="#47a861"/>
+              <path d="M198,126 C140,92 88,116 124,168 C160,182 190,162 198,126Z" fill="#257542"/>
+              <circle cx="222" cy="58" r="8" fill="#fff7b2"/><circle cx="222" cy="58" r="3.5" fill="#f59e0b"/>
+            </svg>
+            <!-- Layered Mountains, Pine Forest & Meadow -->
+            <svg class="nature-scenery" viewBox="0 0 1440 480" preserveAspectRatio="none">
+              <path d="M0,210 L180,95 L340,175 L540,70 L760,185 L980,85 L1210,170 L1440,95 L1440,480 L0,480 Z" fill="#6fb087" opacity="0.58"/>
+              <path d="M0,255 C240,185 480,295 760,220 C1020,150 1240,250 1440,200 L1440,480 L0,480 Z" fill="#43915a" opacity="0.82"/>
+              <!-- Pine trees silhouette -->
+              <g fill="#26693c">
+                <polygon points="90,260 60,340 120,340"/><polygon points="90,290 50,375 130,375"/>
+                <polygon points="165,245 130,335 200,335"/><polygon points="165,280 120,375 210,375"/>
+                <polygon points="1240,235 1205,330 1275,330"/><polygon points="1240,275 1195,375 1285,375"/>
+                <polygon points="1335,215 1295,325 1375,325"/><polygon points="1335,260 1285,380 1385,380"/>
+              </g>
+              <path d="M0,345 C320,285 680,385 1040,320 C1240,285 1360,330 1440,310 L1440,480 L0,480 Z" fill="#1e5c33"/>
+              <!-- Little meadow flowers -->
+              <g fill="#fff8c9">
+                <circle cx="240" cy="390" r="5"/><circle cx="290" cy="415" r="4"/><circle cx="460" cy="405" r="5"/>
+                <circle cx="880" cy="385" r="5"/><circle cx="940" cy="420" r="4"/><circle cx="1120" cy="395" r="5"/>
+              </g>
+            </svg>
+            <!-- Animated Butterflies -->
+            <svg class="butterfly" style="left:44vw;top:14vh;--sz:42px;--sp:8s;" viewBox="0 0 64 54">
+              <path d="M32,28 C16,4 0,10 6,28 C10,38 22,36 32,30 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+              <path d="M32,28 C48,4 64,10 58,28 C54,38 42,36 32,30 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+              <path d="M32,30 C20,34 12,48 22,50 C28,50 32,42 32,32 Z" fill="#fbbf24"/>
+              <path d="M32,30 C44,34 52,48 42,50 C36,50 32,42 32,32 Z" fill="#fbbf24"/>
+              <ellipse cx="32" cy="30" rx="2.5" ry="12" fill="#451a03"/>
+            </svg>
+            <svg class="butterfly" style="left:12vw;bottom:22vh;--sz:32px;--sp:11s;--dl:-4s;" viewBox="0 0 64 54">
+              <path d="M32,28 C16,4 0,10 6,28 C10,38 22,36 32,30 Z" fill="#fffbeb" stroke="#65a30d" stroke-width="1.5"/>
+              <path d="M32,28 C48,4 64,10 58,28 C54,38 42,36 32,30 Z" fill="#fffbeb" stroke="#65a30d" stroke-width="1.5"/>
+              <ellipse cx="32" cy="30" rx="2.5" ry="11" fill="#365314"/>
+            </svg>
+            ${pollens}
+          </div>
+        `;
+      }
+
+      if (cls === 'w-princess') {
+        let petals = '';
+        for (let i = 0; i < 16; i++) {
+          const left = 4 + ((i * 6.4) % 92);
+          const sz = 12 + (i % 4) * 4;
+          const sp = 10 + (i % 5) * 2.4;
+          const dl = -(i * 1.3);
+          const px = (-12 - (i % 4) * 5) + 'vw';
+          petals += `<span class="pr-petal" style="left:${left}%;--sz:${sz}px;--sp:${sp}s;--dl:${dl}s;--px:${px};"></span>`;
+        }
+        return `
+          <div class="theme-bg">
+            <div class="pr-moon"></div>
+            <div class="pr-gold-frame"></div>
+            <!-- Fairytale Castle with Lit Golden Windows -->
+            <svg class="pr-castle" viewBox="0 0 540 420" fill="none">
+              <path d="M30,420 L30,250 L54,250 L54,178 L78,108 L102,178 L102,250 L146,250 L146,162 L176,84 L206,162 L206,216 L242,216 L242,118 L270,24 L298,118 L298,216 L334,216 L334,162 L364,84 L394,162 L394,250 L438,250 L438,178 L462,108 L486,178 L486,250 L510,250 L510,420 Z" fill="#5b1c5c"/>
+              <!-- Flags on spires -->
+              <path d="M270,24 L270,4 L298,12 L270,20" fill="#ffd166"/>
+              <path d="M176,84 L176,66 L198,73 L176,80" fill="#ffd166"/>
+              <path d="M364,84 L364,66 L386,73 L364,80" fill="#ffd166"/>
+              <!-- Glowing Castle Windows & Arch Gate -->
+              <g fill="#ffe89e">
+                <rect x="260" y="135" width="20" height="32" rx="10"/>
+                <rect x="167" y="180" width="18" height="28" rx="9"/>
+                <rect x="355" y="180" width="18" height="28" rx="9"/>
+                <rect x="70" y="198" width="16" height="24" rx="8"/>
+                <rect x="454" y="198" width="16" height="24" rx="8"/>
+                <rect x="242" y="315" width="56" height="105" rx="28" fill="#ffd6e8" opacity="0.7"/>
+              </g>
+            </svg>
+            <span class="pr-star" style="left:8vw;top:10vh;--sz:28px;--sp:2.8s;">✦</span>
+            <span class="pr-star" style="left:36vw;top:8vh;--sz:18px;--sp:3.6s;--dl:-1.2s;">✧</span>
+            <span class="pr-star" style="right:28vw;top:11vh;--sz:24px;--sp:3.1s;--dl:-0.6s;">✦</span>
+            <span class="pr-star" style="right:6vw;top:24vh;--sz:32px;--sp:4.0s;--dl:-2.0s;">✦</span>
+            <span class="pr-star" style="left:46vw;bottom:10vh;--sz:22px;--sp:3.4s;--dl:-1.5s;">✦</span>
+            <span class="pr-star" style="left:16vw;bottom:14vh;--sz:20px;--sp:2.9s;--dl:-0.9s;">✧</span>
+            ${petals}
+          </div>
+        `;
+      }
+
+      if (cls === 'w-soft') {
+        let seeds = '';
+        for (let i = 0; i < 14; i++) {
+          const left = 6 + ((i * 7.2) % 88);
+          const sz = 6 + (i % 4) * 3;
+          const sp = 14 + (i % 5) * 3;
+          const dl = -(i * 1.6);
+          const ex = ((i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 14)) + 'px';
+          seeds += `<span class="dandelion" style="left:${left}%;--sz:${sz}px;--sp:${sp}s;--dl:${dl}s;--ex:${ex};"></span>`;
+        }
+        return `
+          <div class="theme-bg">
+            <div class="soft-sun"></div>
+            <svg class="soft-cloud c1" viewBox="0 0 460 170" fill="none">
+              <path d="M58,148 C28,148 10,130 10,106 C10,84 26,68 50,66 C60,34 92,16 130,18 C156,20 180,34 194,54 C212,42 238,38 262,46 C292,56 314,78 320,104 C342,102 364,114 366,134 C368,146 350,148 330,148 Z" fill="#ffffff"/>
+              <path d="M58,148 C28,148 10,130 10,106 C10,96 14,88 22,82 C55,105 145,118 245,112 C305,108 345,118 364,132 C366,144 350,148 330,148 Z" fill="#d9ecfc" opacity="0.7"/>
+            </svg>
+            <svg class="soft-cloud c2" viewBox="0 0 520 190" fill="none">
+              <path d="M74,172 C34,172 12,148 12,118 C12,92 34,70 66,68 C80,32 120,12 168,16 C206,20 236,42 252,70 C276,54 312,50 342,62 C380,76 404,106 406,138 C436,134 466,148 468,166 C470,176 448,172 426,172 Z" fill="#ffffff"/>
+              <path d="M74,172 C34,172 12,148 12,118 C50,138 180,150 320,142 C390,138 440,148 466,164 C466,174 448,172 426,172 Z" fill="#f7e3d4" opacity="0.55"/>
+            </svg>
+            <svg class="soft-cloud c3" viewBox="0 0 460 170" fill="none">
+              <path d="M58,148 C28,148 10,130 10,106 C10,84 26,68 50,66 C60,34 92,16 130,18 C156,20 180,34 194,54 C212,42 238,38 262,46 C292,56 314,78 320,104 C342,102 364,114 366,134 C368,146 350,148 330,148 Z" fill="#ffffff"/>
+            </svg>
+            <svg class="soft-cloud c4" viewBox="0 0 360 130" fill="#ffffff">
+              <path d="M44,112 C20,112 8,98 8,80 C8,64 22,52 40,50 C48,28 72,16 98,18 C120,20 136,32 146,46 C162,38 184,38 202,48 C224,60 236,82 232,102 C230,110 214,112 196,112 Z"/>
+            </svg>
+            ${seeds}
+          </div>
+        `;
+      }
+
+      if (cls === 'w-cool') {
+        return `
+          <div class="theme-bg">
+            <div class="cool-grid"></div>
+            <svg class="cool-slash-glow" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+              <defs>
+                <linearGradient id="neonRedGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e50914" stop-opacity="0"/>
+                  <stop offset="40%" stop-color="#e50914" stop-opacity="0.95"/>
+                  <stop offset="70%" stop-color="#ffbe0b" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#ffbe0b" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="-60" y1="260" x2="1520" y2="20" stroke="url(#neonRedGold)" stroke-width="4"/>
+              <line x1="-60" y1="286" x2="1520" y2="46" stroke="#ffbe0b" stroke-opacity="0.55" stroke-width="1.5"/>
+              <line x1="-60" y1="820" x2="1520" y2="540" stroke="url(#neonRedGold)" stroke-width="3"/>
+              <!-- Cyber Lightning Bolt Accent -->
+              <polyline points="1220,30 1160,150 1210,150 1135,280" stroke="#ffbe0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+              <polyline points="1220,30 1160,150 1210,150 1135,280" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            </svg>
+            <div class="cool-sheen"></div>
+            <div class="cool-de-strip"></div>
+          </div>
+        `;
+      }
+
+      if (cls === 'w-basic') {
+        return `
+          <div class="theme-bg">
+            <div class="basic-grid"></div>
+            <div class="basic-header-bar"></div>
+            <div class="basic-corner-tag">MINIMAL / BASIC · 06</div>
+            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+              <circle cx="1180" cy="180" r="140" stroke="#111" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="8 8"/>
+              <circle cx="1180" cy="180" r="14" fill="#d62828"/>
+              <line x1="0" y1="840" x2="1440" y2="840" stroke="#111" stroke-opacity="0.2" stroke-width="1.5"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (cls === 'w-strong') {
+        let embers = '';
+        for (let i = 0; i < 24; i++) {
+          const left = 4 + ((i * 4.1) % 92);
+          const sz = 4 + (i % 4) * 2;
+          const sp = 4.8 + (i % 5) * 1.6;
+          const dl = -(i * 0.7);
+          const ex = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 16)) + 'px';
+          embers += `<span class="ember" style="left:${left}%;--sz:${sz}px;--sp:${sp}s;--dl:${dl}s;--ex:${ex};"></span>`;
+        }
+        return `
+          <div class="theme-bg">
+            <div class="strong-mesh"></div>
+            <div class="strong-hazard top"></div>
+            <div class="strong-hazard bot"></div>
+            <!-- Giant Heavy Barbell Silhouette -->
+            <svg class="strong-barbell" viewBox="0 0 900 320" fill="#ff6b00">
+              <rect x="190" y="146" width="520" height="28" rx="6"/>
+              <!-- Left weight plates -->
+              <rect x="150" y="42" width="44" height="236" rx="10"/>
+              <rect x="94" y="68" width="42" height="184" rx="10"/>
+              <rect x="44" y="98" width="36" height="124" rx="8"/>
+              <rect x="10" y="138" width="30" height="44" rx="6"/>
+              <!-- Right weight plates -->
+              <rect x="706" y="42" width="44" height="236" rx="10"/>
+              <rect x="764" y="68" width="42" height="184" rx="10"/>
+              <rect x="820" y="98" width="36" height="124" rx="8"/>
+              <rect x="860" y="138" width="30" height="44" rx="6"/>
+            </svg>
+            ${embers}
+          </div>
+        `;
+      }
+
+      if (cls === 'w-power') {
+        return `
+          <div class="theme-bg">
+            <!-- Subtle Military Camouflage Shapes -->
+            <svg class="power-camo" viewBox="0 0 1440 900" preserveAspectRatio="none">
+              <path d="M-40,0 L420,0 C390,140 240,180 180,290 C100,360 20,270 -40,340 Z" fill="#1b3320"/>
+              <path d="M640,0 L1180,0 C1120,160 980,220 840,180 C720,140 690,80 640,0 Z" fill="#16291b"/>
+              <path d="M980,460 C1120,380 1320,420 1480,360 L1480,900 L1020,900 C1060,720 860,560 980,460 Z" fill="#192e1e"/>
+              <path d="M360,540 C520,460 680,520 740,660 C800,800 620,900 460,900 L220,900 C260,740 220,620 360,540 Z" fill="#122417"/>
+            </svg>
+            <!-- Topographic Map Lines -->
+            <svg class="power-topo" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+              <path d="M-60,180 C200,80 420,280 720,150 C980,30 1200,220 1500,120" stroke="#4ade80" stroke-width="1.4"/>
+              <path d="M-60,260 C220,160 460,360 760,230 C1020,110 1240,300 1500,200" stroke="#4ade80" stroke-width="1.2"/>
+              <path d="M-60,350 C240,250 500,440 800,315 C1060,195 1260,385 1500,295" stroke="#d4b968" stroke-width="1.3"/>
+              <path d="M-60,460 C280,360 540,540 840,420 C1100,300 1300,480 1500,400" stroke="#4ade80" stroke-width="1.2"/>
+              <path d="M-60,580 C300,490 580,660 890,545 C1140,440 1320,590 1500,520" stroke="#4ade80" stroke-width="1.2"/>
+            </svg>
+            <div class="power-radar">
+              <div class="power-sweep"></div>
+              <span class="radar-blip" style="top:28%;left:62%;"></span>
+              <span class="radar-blip" style="top:54%;left:36%;animation-delay:-1.2s;"></span>
+              <span class="radar-blip" style="top:68%;left:70%;animation-delay:-0.5s;"></span>
+            </div>
+            <div class="hud-tag">▲ TACTICAL UNIT 08 // HỌC VIỆN KTQS · ONLINE</div>
+          </div>
+        `;
+      }
+
+      if (cls === 'w-ceo') {
+        let bokehs = '';
+        for (let i = 0; i < 16; i++) {
+          const left = 6 + ((i * 6.1) % 88);
+          const by = 4 + (i % 6) * 4.5;
+          const sz = 10 + (i % 4) * 8;
+          const sp = 3.2 + (i % 4) * 1.1;
+          const dl = -(i * 0.65);
+          bokehs += `<span class="ceo-bokeh" style="left:${left}%;--by:${by}vh;--sz:${sz}px;--sp:${sp}s;--dl:${dl}s;"></span>`;
+        }
+        return `
+          <div class="theme-bg">
+            <!-- Art Deco Sunburst & Luxury Gold Border -->
+            <svg class="ceo-artdeco" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+              <rect x="22" y="22" width="1396" height="856" stroke="#e5be67" stroke-width="2"/>
+              <rect x="34" y="34" width="1372" height="832" stroke="#e5be67" stroke-width="0.9" stroke-opacity="0.7"/>
+              <g stroke="#e5be67" stroke-width="1.2" opacity="0.65">
+                <circle cx="1380" cy="80" r="140"/><circle cx="1380" cy="80" r="220"/><circle cx="1380" cy="80" r="300"/>
+                <line x1="1380" y1="80" x2="1040" y2="80"/>
+                <line x1="1380" y1="80" x2="1070" y2="210"/>
+                <line x1="1380" y1="80" x2="1150" y2="330"/>
+                <line x1="1380" y1="80" x2="1270" y2="410"/>
+                <line x1="1380" y1="80" x2="1380" y2="440"/>
+              </g>
+            </svg>
+            <!-- Luxury Skyscraper Skyline with Lit Golden Windows -->
+            <svg class="ceo-skyline" viewBox="0 0 1440 320" preserveAspectRatio="none">
+              <path d="M0,320 L0,210 L70,210 L70,150 L140,150 L140,220 L210,220 L210,120 L280,120 L280,200 L350,200 L350,160 L430,160 L430,230 L510,230 L510,135 L585,135 L585,220 L645,220 L645,95 L680,62 L715,95 L715,215 L775,215 L775,55 L845,55 L845,195 L905,195 L905,115 L970,115 L970,210 L1015,210 L1015,38 L1045,10 L1075,38 L1075,200 L1135,200 L1135,105 L1215,105 L1215,220 L1275,220 L1275,70 L1355,70 L1355,190 L1440,190 L1440,320 Z" fill="#070b15"/>
+              <g fill="#f7d57c" opacity="0.65">
+                <rect x="795" y="75" width="12" height="14"/><rect x="818" y="75" width="12" height="14"/>
+                <rect x="795" y="102" width="12" height="14"/><rect x="818" y="102" width="12" height="14"/>
+                <rect x="1032" y="55" width="10" height="14"/><rect x="1050" y="55" width="10" height="14"/>
+                <rect x="1032" y="82" width="10" height="14"/><rect x="1050" y="82" width="10" height="14"/>
+                <rect x="1032" y="110" width="10" height="14"/><rect x="1050" y="110" width="10" height="14"/>
+                <rect x="1296" y="92" width="12" height="14"/><rect x="1322" y="92" width="12" height="14"/>
+                <rect x="1296" y="122" width="12" height="14"/><rect x="1322" y="122" width="12" height="14"/>
+                <rect x="668" y="112" width="10" height="14"/><rect x="688" y="112" width="10" height="14"/>
+                <rect x="232" y="142" width="10" height="14"/><rect x="252" y="142" width="10" height="14"/>
+              </g>
+            </svg>
+            <div class="ceo-sheen"></div>
+            ${bokehs}
+          </div>
+        `;
+      }
+
+      if (cls === 'w-wibu') {
+        let sakuras = '';
+        for (let i = 0; i < 24; i++) {
+          const left = 2 + ((i * 4.3) % 95);
+          const sz = 11 + (i % 4) * 4;
+          const sp = 8.5 + (i % 5) * 2.2;
+          const dl = -(i * 0.9);
+          const px = (-14 - (i % 4) * 5) + 'vw';
+          sakuras += `<span class="sakura-petal" style="left:${left}%;--sz:${sz}px;--sp:${sp}s;--dl:${dl}s;--px:${px};"></span>`;
+        }
+        return `
+          <div class="theme-bg">
+            <div class="wibu-sun"></div>
+            <div class="wibu-banner">神ウィブ</div>
+            <!-- Mt. Fuji + Vermilion Torii Gate + Japanese Great Wave -->
+            <svg class="wibu-fuji-torii" viewBox="0 0 1440 480" preserveAspectRatio="none">
+              <!-- Mt. Fuji -->
+              <polygon points="80,460 390,130 470,130 780,460" fill="#2a406e" opacity="0.88"/>
+              <polygon points="390,130 470,130 538,204 494,192 465,214 430,192 396,214 366,192 322,204" fill="#fffaf0"/>
+              <!-- Iconic Vermilion Torii Gate -->
+              <g fill="#c92a2a" stroke="#16223d" stroke-width="3">
+                <path d="M50,210 Q240,242 430,210 L446,184 Q240,212 34,184 Z"/>
+                <rect x="74" y="246" width="332" height="22" rx="4"/>
+                <rect x="226" y="212" width="28" height="46"/>
+                <rect x="118" y="212" width="28" height="268"/>
+                <rect x="334" y="212" width="28" height="268"/>
+              </g>
+              <!-- Rolling Japanese Wave (Ukiyo-e style) -->
+              <path d="M0,380 C160,320 300,430 480,360 C660,290 820,420 1020,350 C1180,295 1320,375 1440,335 L1440,480 L0,480 Z" fill="#1b335c"/>
+              <path d="M0,415 C180,365 340,460 540,400 C740,340 900,455 1120,395 C1280,350 1370,410 1440,385 L1440,480 L0,480 Z" fill="#112240"/>
+              <path d="M0,380 C160,320 300,430 480,360 C660,290 820,420 1020,350 C1180,295 1320,375 1440,335" fill="none" stroke="#fff6e8" stroke-width="5" stroke-dasharray="24 14" opacity="0.85"/>
+            </svg>
+            ${sakuras}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderPhotoExtra(cls) {
+      if (cls === 'w-anime') {
+        return `<div class="anime-ep-badge">EP. 01 · SHONEN</div>`;
+      }
+      if (cls === 'w-wibu') {
+        return `
+          <svg class="magic-circle" viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="192" stroke="#d62828" stroke-width="3"/>
+            <circle cx="200" cy="200" r="176" stroke="#d62828" stroke-width="1.5" stroke-dasharray="8 6"/>
+            <circle cx="200" cy="200" r="154" stroke="#f59e0b" stroke-width="2"/>
+            <polygon points="200,24 352,288 48,288" stroke="#d62828" stroke-width="2.5"/>
+            <polygon points="200,376 352,112 48,112" stroke="#f59e0b" stroke-width="2.5"/>
+            <circle cx="200" cy="24" r="7" fill="#d62828"/>
+            <circle cx="200" cy="376" r="7" fill="#d62828"/>
+            <circle cx="352" cy="112" r="7" fill="#f59e0b"/>
+            <circle cx="48" cy="288" r="7" fill="#f59e0b"/>
+            <circle cx="352" cy="288" r="7" fill="#d62828"/>
+            <circle cx="48" cy="112" r="7" fill="#d62828"/>
+          </svg>
+        `;
+      }
+      return '';
+    }
+
+    function renderCardDecor(cls) {
+      if (cls === 'w-princess') {
+        return `
+          <svg class="pr-tiara-icon" viewBox="0 0 120 72" fill="none">
+            <path d="M12,56 L6,20 L36,40 L60,10 L84,40 L114,20 L108,56 Z" fill="url(#crownGold)" stroke="#9a641b" stroke-width="2.5" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff3b0"/>
+                <stop offset="50%" stop-color="#f5c056"/>
+                <stop offset="100%" stop-color="#c98524"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="8" r="5" fill="#e63984"/>
+            <circle cx="6" cy="18" r="4" fill="#f5c056"/>
+            <circle cx="114" cy="18" r="4" fill="#f5c056"/>
+            <rect x="12" y="60" width="96" height="7" rx="3.5" fill="#d99732"/>
+          </svg>
+        `;
+      }
+      if (cls === 'w-strong') {
+        return `
+          <span class="strong-bolt" style="top:12px;left:12px;"></span>
+          <span class="strong-bolt" style="top:12px;right:12px;"></span>
+          <span class="strong-bolt" style="bottom:12px;left:12px;"></span>
+          <span class="strong-bolt" style="bottom:12px;right:12px;"></span>
+        `;
+      }
+      if (cls === 'w-ceo') {
+        return `<div class="ceo-seal">★ VIP · CHỦ TỊCH</div>`;
+      }
+      return '';
+    }
 
     let activeIndex = 0;
     let pickTargetId = null;
@@ -781,12 +1844,8 @@
       const total = MEMBERS.length + 3;
 
       let html = `
-        <section class="chapter ch-cover in-view" data-ch="0">
-          <div class="living-bg">
-            <div class="orb" style="width:44vw;height:44vw;top:-14vh;right:-8vw;background:#f3b59b;--spd:18s;--tx:-5vw;--ty:6vh;"></div>
-            <div class="orb" style="width:36vw;height:36vw;bottom:-12vh;left:-6vw;background:#c8dec9;--spd:22s;--tx:6vw;--ty:-5vh;"></div>
-          </div>
-          <div class="marquee-band" style="bottom:6vh;"><div class="marquee-track">HOẠT ĐỘNG TRẢI NGHIỆM · 10 GƯƠNG MẶT · 2026 ·&nbsp;HOẠT ĐỘNG TRẢI NGHIỆM · 10 GƯƠNG MẶT · 2026 ·&nbsp;</div></div>
+        <section class="chapter ch-cover in-view" data-ch="0" data-dark="0">
+          <div class="theme-bg"><div class="cover-grid-bg"></div></div>
           <div class="cover-stage">
             <div>
               <div class="cover-eyebrow ch-anim d1">Hoạt Động Trải Nghiệm · 2026</div>
@@ -801,15 +1860,9 @@
           <div class="scroll-cue">Cuộn xuống hoặc nhấn ↓</div>
         </section>
 
-        <section class="chapter ch-overview" data-ch="1">
-          <div class="living-bg">
-            <div class="orb" style="width:40vw;height:40vw;top:-10vh;left:-8vw;background:#e8d4bc;--spd:20s;--tx:5vw;--ty:5vh;"></div>
-            <div class="orb" style="width:34vw;height:34vw;bottom:-10vh;right:-4vw;background:#cfe0d2;--spd:24s;--tx:-5vw;--ty:-4vh;"></div>
-          </div>
+        <section class="chapter ch-overview" data-ch="1" data-dark="0">
           <div class="ov-wrap">
-            <div class="ov-head ch-anim d1">
-              <h2 class="ov-title">Đội hình 10 thành viên</h2>
-            </div>
+            <h2 class="ov-title ch-anim d1">Đội hình 10 thành viên</h2>
             <div class="ov-list ch-anim d2">
               ${MEMBERS.map((m, i) => `
                 <button type="button" class="ov-row" data-goto="${i + 2}">
@@ -828,54 +1881,51 @@
       MEMBERS.forEach((m, i) => {
         const chIdx = i + 2;
         const initials = m.name.split(' ').slice(-2).map(w => w[0]).join('');
-        const mq = `${m.vibe} · ${m.name} · `.repeat(4);
         html += `
-          <section class="chapter ${m.cls}" data-ch="${chIdx}">
-            <div class="living-bg">
-              <div class="orb" style="width:46vw;height:46vw;top:-12vh;${m.rev ? 'left:-10vw' : 'right:-10vw'};background:${m.orb1};--spd:17s;--tx:${m.rev ? '6vw' : '-6vw'};--ty:6vh;"></div>
-              <div class="orb" style="width:36vw;height:36vw;bottom:-12vh;${m.rev ? 'right:-6vw' : 'left:-6vw'};background:${m.orb2};--spd:23s;--tx:${m.rev ? '-5vw' : '5vw'};--ty:-6vh;"></div>
-            </div>
-            <div class="marquee-band" style="top:${i % 2 === 0 ? '4vh' : 'auto'};bottom:${i % 2 === 0 ? 'auto' : '4vh'};">
-              <div class="marquee-track" style="--mspd:${30 + (i % 4) * 5}s;">${mq}${mq}</div>
-            </div>
+          <section class="chapter ${m.cls}" data-ch="${chIdx}" data-dark="${m.dark ? '1' : '0'}">
+            ${renderThemeBg(m.cls)}
 
             <div class="split-full ${m.rev ? 'rev' : ''}">
-              <div class="media-pane ${m.bleed ? 'bleed' : ''} ch-anim d1">
-                <div class="photo-canvas ${m.shape}" id="pc-${m.id}" data-pick="${m.id}" title="Bấm hoặc kéo thả ảnh vào khung">
-                  <img id="img-${m.id}" alt="Ảnh ${m.name}" />
-                  <div class="photo-empty">
-                    <div class="photo-empty-monogram">${initials}</div>
-                    <span>Thả hoặc bấm chọn ảnh</span>
-                    <code>${m.file}</code>
+              <div class="media-pane ch-anim d1">
+                <div class="photo-wrap">
+                  ${renderPhotoExtra(m.cls)}
+                  <div class="photo-canvas ${m.shape}" id="pc-${m.id}" data-pick="${m.id}" title="Bấm hoặc kéo thả ảnh vào khung">
+                    <img id="img-${m.id}" alt="Ảnh ${m.name}" />
+                    <div class="photo-empty">
+                      <div class="photo-empty-monogram">${initials}</div>
+                      <span>Thả hoặc bấm chọn ảnh</span>
+                      <code>${m.file}</code>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div class="story-pane">
-                <div class="s-meta ch-anim d1">
-                  <span>#${m.num}</span>
-                  <span>·</span>
-                  <span>${m.vibe}</span>
-                  <span>·</span>
-                  <span>${m.dob}</span>
-                </div>
-                <h2 class="s-name ${m.serif ? 'serif' : ''} ch-anim d2">${m.name}</h2>
-                <div class="s-tags ch-anim d2">
-                  ${m.hobbies.map(h => `<span class="s-tag">${h}</span>`).join('')}
-                </div>
-                <div class="s-traits ch-anim d3">
-                  <div>
-                    <div class="s-label">Ưu điểm</div>
-                    <div class="s-body">${m.strengths}</div>
+              <div class="story-pane ch-anim d2">
+                <div class="story-card">
+                  ${renderCardDecor(m.cls)}
+                  <div class="s-meta">
+                    <span>#${m.num}</span>
+                    <span class="s-vibe-badge">${m.vibe}</span>
+                    <span>${m.dob}</span>
                   </div>
-                  <div>
-                    <div class="s-label">Nhược điểm</div>
-                    <div class="s-body">${m.weaknesses}</div>
+                  <h2 class="s-name">${m.name}</h2>
+                  <div class="s-tags">
+                    ${m.hobbies.map(h => `<span class="s-tag">${h}</span>`).join('')}
                   </div>
-                </div>
-                <div class="s-goals ch-anim d4">
-                  <div class="s-short">Ngắn hạn: ${m.shortGoal}</div>
-                  <div class="s-dream">${m.longGoal}</div>
+                  <div class="s-traits">
+                    <div>
+                      <div class="s-label">Ưu điểm</div>
+                      <div class="s-body">${m.strengths}</div>
+                    </div>
+                    <div>
+                      <div class="s-label">Nhược điểm</div>
+                      <div class="s-body">${m.weaknesses}</div>
+                    </div>
+                  </div>
+                  <div class="s-goals">
+                    <div class="s-short">Ngắn hạn: ${m.shortGoal}</div>
+                    <div class="s-dream">${m.longGoal}</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -884,11 +1934,7 @@
       });
 
       html += `
-        <section class="chapter ch-closing" data-ch="${total - 1}">
-          <div class="living-bg">
-            <div class="orb" style="width:42vw;height:42vw;top:-10vh;left:8vw;background:#c25132;opacity:0.28;--spd:19s;--tx:6vw;--ty:5vh;"></div>
-            <div class="orb" style="width:38vw;height:38vw;bottom:-12vh;right:8vw;background:#597a63;opacity:0.28;--spd:24s;--tx:-6vw;--ty:-5vh;"></div>
-          </div>
+        <section class="chapter ch-closing" data-ch="${total - 1}" data-dark="1">
           <div class="cl-wrap">
             <h2 class="cl-title ch-anim d1">Cảm ơn cô và các bạn<br/>đã <em>lắng nghe</em></h2>
             <p class="cl-sub ch-anim d2">Mười gương mặt, mười sắc thái khác nhau nhưng luôn đồng hành cùng nhau. Chúc cả tổ đạt được những mục tiêu đã đặt ra!</p>
@@ -960,6 +2006,7 @@
 
     function bindInteractions() {
       const stream = document.getElementById('stream');
+      const rail = document.getElementById('rail');
       const chapters = Array.from(document.querySelectorAll('.chapter'));
       const dots = Array.from(document.querySelectorAll('.rail-dot'));
 
@@ -970,6 +2017,7 @@
             const idx = Number(en.target.getAttribute('data-ch'));
             activeIndex = idx;
             dots.forEach((d, i) => d.classList.toggle('is-now', i === idx));
+            rail.classList.toggle('is-dark', en.target.getAttribute('data-dark') === '1');
           }
         });
       }, { root: stream, threshold: 0.52 });
